@@ -4,413 +4,259 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b10">
 <title>TSWAHAN | تسواهن</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#090b10;
- --panel:#11151d;
- --panel2:#171d27;
- --silver:#dce7f2;
- --muted:#8996a8;
- --blue:#36baff;
- --blue2:#087bce;
- --line:rgba(160,190,220,.13);
-}
 *{box-sizing:border-box}
 body{
- margin:0;
- min-height:100vh;
- color:#f3f7fc;
- background:
- radial-gradient(ellipse at 50% -15%,#17334a 0%,transparent 48%),
- linear-gradient(145deg,#090b10,#0d1119 60%,#080a0e);
- font-family:Arial,Tahoma,sans-serif;
+ margin:0;background:#080b12;color:#f2f5fa;
+ font-family:'Tajawal',sans-serif;min-height:100vh;
+ display:flex;justify-content:center;align-items:center;padding:20px;
 }
-button,input{font:inherit}
-button{cursor:pointer}
-header{
- padding:24px 20px 20px;
- background:linear-gradient(145deg,rgba(30,42,57,.9),rgba(10,14,21,.95));
- border-bottom:1px solid var(--line);
- box-shadow:0 12px 35px #0008;
+.container{width:100%;max-width:440px}
+.logo{text-align:center;margin-bottom:28px}
+.logo-icon{
+ width:75px;height:75px;margin:auto;border-radius:23px;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(145deg,#1d2c43,#080d18);
+ border:1px solid #526985;box-shadow:0 0 28px #087bff35;
+ color:#55b5ff;font-size:35px;font-weight:800;
 }
-.header-inner{
- max-width:700px;margin:auto;
- display:flex;align-items:center;justify-content:space-between;
+h1{font-size:30px;margin:14px 0 4px;letter-spacing:2px}
+.subtitle{color:#8998ad;font-size:14px}
+.panel{
+ background:linear-gradient(145deg,#121a27,#0b101a);
+ border:1px solid #26364b;border-radius:22px;padding:25px;
+ box-shadow:0 18px 55px #0008;
 }
-.brand{display:flex;align-items:center;gap:13px}
-.brand-icon{
- width:53px;height:53px;border-radius:17px;
- display:grid;place-items:center;
- background:linear-gradient(145deg,#42566b,#101722 65%,#080b10);
- border:1px solid #60758a;
- box-shadow:inset 2px 2px 5px #ffffff35,
- inset -4px -5px 9px #000,
- 0 5px 17px #000b,0 0 18px #1c9ee344;
- color:#8edaff;font-size:27px;
- text-shadow:0 0 12px #36baff;
+.tabs{display:flex;gap:10px;margin-bottom:22px}
+.tab{
+ flex:1;padding:12px;border-radius:12px;border:1px solid #29394e;
+ background:#111a27;color:#9eacc0;font-family:inherit;font-size:15px;
 }
-.logo{
- font-size:27px;font-weight:900;letter-spacing:.5px;
- background:linear-gradient(120deg,#fff,#a8bacb,#55c7ff);
- -webkit-background-clip:text;color:transparent;
+.tab.active{background:#142d49;border-color:#168cff;color:#70c2ff}
+label{display:block;color:#b9c7d9;margin:15px 0 7px;font-size:14px}
+input{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #29394e;background:#080e18;
+ color:white;font-family:inherit;font-size:15px;outline:none;
 }
-.subtitle{font-size:11px;color:#8b9bad;margin-top:5px}
-.header-actions{display:flex;gap:9px}
-.mini-btn{
- width:42px;height:42px;border-radius:14px;
- color:#bdeaff;background:linear-gradient(145deg,#202c3b,#0b1018);
- border:1px solid #34465a;
- box-shadow:inset 1px 1px 3px #ffffff20,
- 0 5px 12px #0009;
- font-size:18px;
- transition:.2s;
+input:focus{border-color:#168cff;box-shadow:0 0 0 3px #168cff20}
+.main-btn{
+ width:100%;margin-top:22px;padding:15px;border:0;border-radius:13px;
+ background:linear-gradient(100deg,#0879db,#24a9ff);
+ color:white;font-family:inherit;font-size:16px;font-weight:700;
+ box-shadow:0 7px 22px #087bff35;
 }
-.mini-btn:active,.feature:active,.main-btn:active{
- transform:scale(.94);
- box-shadow:inset 3px 3px 8px #000b,0 0 15px #35baff55;
-}
-.container{max-width:700px;margin:auto;padding:23px 19px 35px}
-.top{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:20px;
-}
-h2{font-size:21px;margin:0;color:#e8f2fc}
-.lang{
- border:1px solid #344b60;border-radius:12px;
- background:linear-gradient(145deg,#26384a,#101722);
- color:#9bdcff;padding:10px 15px;
- box-shadow:inset 1px 1px 3px #ffffff20,0 5px 12px #0008;
-}
-.search-wrap{position:relative}
-.search{
- width:100%;padding:16px 17px;
- border-radius:16px;border:1px solid #293747;
- background:linear-gradient(145deg,#171e29,#0c1119);
- color:white;outline:none;font-size:14px;
- box-shadow:inset 3px 3px 8px #0008,0 5px 15px #0005;
-}
-.search:focus{border-color:#299fdb;box-shadow:0 0 15px #159ee533}
-.section{
- margin:27px 2px 14px;color:#7dcfff;
- font-size:13px;font-weight:bold;letter-spacing:.3px;
-}
-.contact{
- display:flex;align-items:center;gap:14px;
- padding:16px;border-radius:19px;
- background:linear-gradient(145deg,#1a2431,#10151e);
- border:1px solid #344355;
- box-shadow:inset 1px 1px 3px #ffffff15,
- 0 9px 22px #0008;
-}
+.main-btn:disabled{opacity:.5}
+.message{margin-top:15px;text-align:center;font-size:14px;line-height:1.8;color:#8fcaff}
+.error{color:#ff8585}
+.hidden{display:none!important}
+.profile{text-align:center}
 .avatar{
- width:53px;height:53px;border-radius:17px;
- display:grid;place-items:center;font-size:23px;
- color:#d8f4ff;
- background:linear-gradient(145deg,#46738e,#14283a 55%,#080e17);
- border:1px solid #5c8ca7;
- box-shadow:inset 2px 2px 4px #ffffff45,
- inset -4px -5px 8px #000,
- 0 0 15px #249bce33;
+ width:78px;height:78px;border-radius:50%;margin:10px auto;
+ display:flex;align-items:center;justify-content:center;
+ background:#142d49;border:2px solid #168cff;color:#76c5ff;font-size:30px;
 }
-.info{flex:1;min-width:0}
-.name{font-size:14px;font-weight:bold;color:#eaf4ff}
-.status{font-size:12px;color:#8293a7;margin-top:7px}
-.time{font-size:11px;color:#6cbce5}
-.features{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
+.profile h2{margin:12px 0 4px}
+.status{color:#6fceaa;font-size:14px}
+.logout{
+ margin-top:24px;padding:12px 22px;border-radius:12px;
+ border:1px solid #526985;background:#111a27;color:#e8f2ff;font-family:inherit;
 }
-.feature{
- position:relative;overflow:hidden;
- min-height:125px;padding:17px 13px;
- text-align:center;border-radius:20px;
- color:#dbe9f6;
- background:linear-gradient(145deg,#202b39 0%,#121923 48%,#0b1018 100%);
- border:1px solid #34485b;
- box-shadow:inset 1px 1px 3px #ffffff24,
- inset -2px -3px 6px #0008,
- 0 9px 19px #0009;
- transition:transform .22s,border-color .22s,box-shadow .22s;
-}
-.feature:before{
- content:"";position:absolute;inset:0;
- background:radial-gradient(circle at 50% 0%,#45bfff20,transparent 65%);
- pointer-events:none;
-}
-.feature:hover{
- transform:translateY(-3px);
- border-color:#3b9dce;
- box-shadow:0 0 19px #168fd933,0 10px 20px #0009;
-}
-.icon3d{
- width:53px;height:53px;margin:0 auto 11px;
- display:grid;place-items:center;
- border-radius:17px;font-size:25px;
- color:#bceaff;
- background:linear-gradient(145deg,#43566a,#192431 60%,#0b1018);
- border:1px solid #526c82;
- box-shadow:inset 2px 2px 4px #ffffff45,
- inset -4px -5px 7px #000,
- 0 5px 10px #000a,0 0 13px #1b9bd633;
- text-shadow:0 0 12px #53c7ff;
-}
-.feature b{font-size:13px;position:relative}
-.feature small{
- display:block;margin-top:7px;
- color:#8295a9;font-size:10px;position:relative;
-}
-.bottom-note{
- margin-top:28px;padding:15px;
- text-align:center;border:1px solid var(--line);
- border-radius:16px;color:#8191a5;
- font-size:11px;line-height:1.8;
- background:#11172299;
-}
-footer{text-align:center;color:#65758a;font-size:11px;padding:22px}
-.toast{
- position:fixed;bottom:25px;left:50%;
- transform:translate(-50%,20px);
- opacity:0;pointer-events:none;
- padding:13px 19px;border-radius:14px;
- color:#eaf8ff;background:#172635;
- border:1px solid #3989b6;
- box-shadow:0 8px 25px #000b,0 0 18px #159de533;
- font-size:13px;transition:.25s;z-index:10;
- max-width:90%;text-align:center;
-}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:370px){
- .container{padding:18px 13px}
- .features{gap:10px}
- .feature{padding:14px 8px}
-}
+.note{color:#68788e;text-align:center;font-size:12px;margin-top:20px}
 </style>
 </head>
-
 <body>
-<header>
- <div class="header-inner">
-  <div class="brand">
-   <div class="brand-icon">✦</div>
-   <div>
-    <div class="logo">تسواهن</div>
-    <div class="subtitle">CONNECT WITHOUT LIMITS</div>
+<div class="container">
+ <div class="logo">
+  <div class="logo-icon">T</div>
+  <h1>TSWAHAN</h1>
+  <div class="subtitle">تسواهن — تواصل بلا حدود</div>
+ </div>
+
+ <section class="panel" id="authPanel">
+  <div class="tabs">
+   <button class="tab active" id="loginTab" type="button">تسجيل الدخول</button>
+   <button class="tab" id="signupTab" type="button">إنشاء حساب</button>
+  </div>
+
+  <form id="authForm">
+   <div id="nameField" class="hidden">
+    <label for="displayName">الاسم الظاهر</label>
+    <input id="displayName" type="text" placeholder="اكتب اسمك" autocomplete="name">
    </div>
-  </div>
-  <div class="header-actions">
-   <button class="mini-btn" id="soundBtn" aria-label="الصوت">♫</button>
-   <button class="mini-btn" id="settingsBtn" aria-label="الإعدادات">⚙</button>
-  </div>
- </div>
-</header>
 
-<main class="container">
- <div class="top">
-  <h2 id="heading">المحادثات</h2>
-  <button class="lang" id="langBtn">English</button>
- </div>
+   <label for="email">البريد الإلكتروني</label>
+   <input id="email" type="email" placeholder="example@email.com" required autocomplete="email">
 
- <div class="search-wrap">
-  <input class="search" id="search"
-   placeholder="ابحث عن محادثة أو خيار...">
- </div>
+   <label for="password">كلمة المرور</label>
+   <input id="password" type="password" placeholder="8 أحرف على الأقل" required minlength="8" autocomplete="current-password">
 
- <div class="section" id="recent">أحدث المحادثات</div>
+   <button class="main-btn" id="submitBtn" type="submit">دخول إلى تسواهن</button>
+  </form>
+  <div id="message" class="message"></div>
+ </section>
 
- <div class="contact">
-  <div class="avatar">ت</div>
-  <div class="info">
-   <div class="name" id="welcome">مرحباً بك في تسواهن</div>
-   <div class="status" id="description">مساحتك الخاصة للتواصل</div>
-  </div>
-  <div class="time" id="now">الآن</div>
- </div>
+ <section class="panel profile hidden" id="profilePanel">
+  <div class="avatar">T</div>
+  <h2 id="welcomeName">مرحبًا بك</h2>
+  <div class="status">● حسابك متصل</div>
+  <p class="subtitle" id="profileEmail"></p>
+  <button class="logout" id="logoutBtn" type="button">تسجيل الخروج</button>
+ </section>
 
- <div class="section" id="featuresTitle">استكشف تسواهن</div>
-
- <div class="features">
-  <button class="feature" data-action="chat">
-   <span class="icon3d">▤</span>
-   <b id="chat">المحادثات</b>
-   <small id="chatSub">رسائلك في مكان واحد</small>
-  </button>
-
-  <button class="feature" data-action="voice">
-   <span class="icon3d">◖</span>
-   <b id="voice">المكالمات الصوتية</b>
-   <small id="voiceSub">تواصل بصوت واضح</small>
-  </button>
-
-  <button class="feature" data-action="video">
-   <span class="icon3d">▣</span>
-   <b id="video">مكالمات الفيديو</b>
-   <small id="videoSub">تواصل بالصورة والصوت</small>
-  </button>
-
-  <button class="feature" data-action="privacy">
-   <span class="icon3d">◇</span>
-   <b id="privacy">الخصوصية والأمان</b>
-   <small id="privacySub">مساحتك الآمنة</small>
-  </button>
-
-  <button class="feature" data-action="profile">
-   <span class="icon3d">♙</span>
-   <b id="profile">الملف الشخصي</b>
-   <small id="profileSub">إدارة حسابك</small>
-  </button>
-
-  <button class="feature" data-action="settings">
-   <span class="icon3d">⚙</span>
-   <b id="settings">الإعدادات</b>
-   <small id="settingsSub">خصص تجربتك</small>
-  </button>
- </div>
-
- <div class="bottom-note" id="note">
-  تسواهن — تجربة تواصل بهوية مختلفة.
-  <br>تصميم داكن فاخر · فضي · أزرق مضيء
- </div>
-</main>
-
-<footer>TSWAHAN · PREMIUM EXPERIENCE · 1.1</footer>
-<div class="toast" id="toast"></div>
+ <div class="note">TSWAHAN © 2026 — منصة تسواهن</div>
+</div>
 
 <script>
-let english=false;
-let soundOn=true;
-let audioContext=null;
+const SUPABASE_URL = "https://utveihgnzxjkbbyulcco.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_51FXdvtDDq2Bfm_SeTe4tA_De48OiMd";
 
-const $=id=>document.getElementById(id);
+const client = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_PUBLISHABLE_KEY
+);
 
-function audio(){
- if(!audioContext){
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return null;
-  audioContext=new AC();
- }
- if(audioContext.state==="suspended")audioContext.resume();
- return audioContext;
+const authForm = document.getElementById("authForm");
+const loginTab = document.getElementById("loginTab");
+const signupTab = document.getElementById("signupTab");
+const nameField = document.getElementById("nameField");
+const submitBtn = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+const authPanel = document.getElementById("authPanel");
+const profilePanel = document.getElementById("profilePanel");
+
+let mode = "login";
+
+function showMessage(text, error=false){
+ message.textContent = text;
+ message.className = error ? "message error" : "message";
 }
 
-function tone(freq,start,duration,volume,type){
- const ctx=audio();
- if(!ctx)return;
- const osc=ctx.createOscillator();
- const gain=ctx.createGain();
- osc.type=type||"sine";
- osc.frequency.setValueAtTime(freq,ctx.currentTime+start);
- gain.gain.setValueAtTime(0.0001,ctx.currentTime+start);
- gain.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+start+.012);
- gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+start+duration);
- osc.connect(gain);
- gain.connect(ctx.destination);
- osc.start(ctx.currentTime+start);
- osc.stop(ctx.currentTime+start+duration+.03);
+function setMode(newMode){
+ mode = newMode;
+ loginTab.classList.toggle("active", mode === "login");
+ signupTab.classList.toggle("active", mode === "signup");
+ nameField.classList.toggle("hidden", mode !== "signup");
+ submitBtn.textContent = mode === "login" ? "دخول إلى تسواهن" : "إنشاء حساب جديد";
+ document.getElementById("password").autocomplete =
+  mode === "login" ? "current-password" : "new-password";
+ showMessage("");
 }
 
-function playSound(kind){
- if(!soundOn)return;
- if(kind==="nav"){
-  tone(520,0,.12,.045,"sine");
-  tone(780,.07,.16,.035,"sine");
- }else if(kind==="toggle"){
-  tone(620,0,.08,.035,"triangle");
-  tone(880,.05,.12,.03,"sine");
- }else{
-  tone(720,0,.075,.025,"sine");
+loginTab.addEventListener("click",()=>setMode("login"));
+signupTab.addEventListener("click",()=>setMode("signup"));
+
+async function saveProfile(user){
+ const displayName =
+  user.user_metadata?.display_name ||
+  user.email?.split("@")[0] ||
+  "مستخدم تسواهن";
+
+ const username = "user_" + user.id.replaceAll("-","").slice(0,12);
+
+ const {error} = await client.from("profiles").upsert({
+  id:user.id,
+  username:username,
+  display_name:displayName,
+  status:"متاح"
+ },{onConflict:"id"});
+
+ if(error) console.error("Profile save error:",error.message);
+}
+
+function showProfile(user){
+ authPanel.classList.add("hidden");
+ profilePanel.classList.remove("hidden");
+ const name = user.user_metadata?.display_name || "مستخدم تسواهن";
+ document.getElementById("welcomeName").textContent = "مرحبًا، " + name;
+ document.getElementById("profileEmail").textContent = user.email || "";
+}
+
+function showAuth(){
+ profilePanel.classList.add("hidden");
+ authPanel.classList.remove("hidden");
+}
+
+authForm.addEventListener("submit",async(event)=>{
+ event.preventDefault();
+
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ const displayName = document.getElementById("displayName").value.trim();
+
+ submitBtn.disabled = true;
+ showMessage("جارٍ تنفيذ طلبك...");
+
+ try{
+  if(mode === "signup"){
+   if(!displayName){
+    showMessage("اكتب الاسم الظاهر أولًا.",true);
+    return;
+   }
+
+   const {data,error} = await client.auth.signUp({
+    email,
+    password,
+    options:{
+     data:{display_name:displayName}
+    }
+   });
+
+   if(error) throw error;
+
+   if(data.session && data.user){
+    await saveProfile(data.user);
+    showProfile(data.user);
+   }else{
+    showMessage("تم إنشاء الحساب. افتح بريدك الإلكتروني وأكّد التسجيل، ثم ارجع وسجّل الدخول.");
+    setMode("login");
+   }
+
+  }else{
+   const {data,error} = await client.auth.signInWithPassword({
+    email,password
+   });
+
+   if(error) throw error;
+
+   await saveProfile(data.user);
+   showProfile(data.user);
+  }
+
+ }catch(error){
+  showMessage(error.message || "حدث خطأ. حاول مرة أخرى.",true);
+ }finally{
+  submitBtn.disabled = false;
+ }
+});
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+ const {error} = await client.auth.signOut();
+ if(error){
+  showMessage(error.message,true);
+  return;
+ }
+ authForm.reset();
+ setMode("login");
+ showAuth();
+});
+
+async function checkSession(){
+ const {data,error} = await client.auth.getSession();
+ if(error){
+  showMessage("تعذر التحقق من الجلسة.",true);
+  return;
+ }
+ if(data.session?.user){
+  await saveProfile(data.session.user);
+  showProfile(data.session.user);
  }
 }
 
-function showToast(ar,en){
- $("toast").textContent=english?en:ar;
- $("toast").classList.add("show");
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200);
-}
-
-$("soundBtn").addEventListener("click",()=>{
- soundOn=!soundOn;
- $("soundBtn").textContent=soundOn?"♫":"♪";
- if(soundOn)playSound("toggle");
- showToast(soundOn?"تم تشغيل الأصوات":"تم إيقاف الأصوات",
- soundOn?"Sounds enabled":"Sounds muted");
-});
-
-$("langBtn").addEventListener("click",()=>{
- playSound("toggle");
- english=!english;
- document.documentElement.lang=english?"en":"ar";
- document.documentElement.dir=english?"ltr":"rtl";
-
- const words={
-  heading:["المحادثات","Chats"],
-  langBtn:["English","العربية"],
-  search:["ابحث عن محادثة أو خيار...","Search conversations or options..."],
-  recent:["أحدث المحادثات","Recent conversations"],
-  welcome:["مرحباً بك في تسواهن","Welcome to Tsawahan"],
-  description:["مساحتك الخاصة للتواصل","Your private space to connect"],
-  now:["الآن","Now"],
-  featuresTitle:["استكشف تسواهن","Explore Tsawahan"],
-  chat:["المحادثات","Messages"],
-  chatSub:["رسائلك في مكان واحد","Your messages in one place"],
-  voice:["المكالمات الصوتية","Voice calls"],
-  voiceSub:["تواصل بصوت واضح","Connect with clear audio"],
-  video:["مكالمات الفيديو","Video calls"],
-  videoSub:["تواصل بالصورة والصوت","Connect face to face"],
-  privacy:["الخصوصية والأمان","Privacy & security"],
-  privacySub:["مساحتك الآمنة","Your secure space"],
-  profile:["الملف الشخصي","Profile"],
-  profileSub:["إدارة حسابك","Manage your account"],
-  settings:["الإعدادات","Settings"],
-  settingsSub:["خصص تجربتك","Customize your experience"],
-  note:["تسواهن — تجربة تواصل بهوية مختلفة.","Tsawahan — a different communication experience."]
- };
-
- for(const [id,pair] of Object.entries(words)){
-  const el=$(id);
-  if(!el)continue;
-  if(id==="search")el.placeholder=pair[english?1:0];
-  else el.textContent=pair[english?1:0];
- }
-});
-
-$("settingsBtn").addEventListener("click",()=>{
- playSound("nav");
- showToast("الإعدادات قيد التجهيز","Settings are coming soon");
-});
-
-document.querySelectorAll(".feature").forEach(button=>{
- button.addEventListener("click",()=>{
-  playSound("nav");
-  const action=button.dataset.action;
-  const messages={
-   chat:["قسم المحادثات قيد التجهيز","Messaging is coming soon"],
-   voice:["قسم المكالمات الصوتية قيد التجهيز","Voice calls are coming soon"],
-   video:["قسم مكالمات الفيديو قيد التجهيز","Video calls are coming soon"],
-   privacy:["إعدادات الخصوصية قيد التجهيز","Privacy settings are coming soon"],
-   profile:["الملف الشخصي قيد التجهيز","Profile is coming soon"],
-   settings:["الإعدادات قيد التجهيز","Settings are coming soon"]
-  };
-  showToast(...messages[action]);
- });
-});
-
-$("search").addEventListener("input",()=>{
- const value=$("search").value.trim().toLowerCase();
- document.querySelectorAll(".feature").forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(value)?"":"none";
- });
-});
-
-document.addEventListener("click",event=>{
- if(event.target.closest("button")&&!event.target.closest(".feature")&&
- !["soundBtn","langBtn","settingsBtn"].includes(event.target.id)){
-  playSound("click");
- }
-});
+checkSession();
 </script>
 </body>
 </html>
