@@ -277,7 +277,7 @@ input:focus{border-color:#269fe9;box-shadow:0 0 0 3px #159be51c,inset 3px 3px 7p
    <div class="glass-card my-profile"><div class="avatar" id="myAvatar">T</div><div class="profile-info"><strong id="myName">مستخدم تسواهن</strong><small id="myUsername">@user</small></div><button class="action-btn" onclick="openProfile()">ملفي</button></div>
    <div class="section-heading"><h2>الحالات</h2><span>STATUS</span></div>
    <div class="status-strip"><button class="status-person" onclick="showStatusInfo()"><div class="add-status">＋</div><small>حالتي</small></button><div class="status-person"><div class="status-ring"><div class="avatar">T</div></div><small>تسواهن</small></div></div>
-   <div class="section-heading"><h2>أحدث المحادثات</h2><span>MESSAGES</span></div>
+   <div class="section-heading"><h2>أحدث المحادثات</h2><button class="action-btn" onclick="openDemoConversation()">معاينة المحادثة</button></div>
    <div class="search-box"><input id="quickSearch" class="search-input" placeholder="ابحث في محادثاتك..." oninput="filterChats()"><button onclick="openSearch()">＋</button></div>
    <div id="conversationList" class="chat-list"><div class="empty">جارٍ تحميل محادثاتك...</div></div><div id="homeNotice" class="notice"></div>
   </section>
@@ -317,7 +317,7 @@ input:focus{border-color:#269fe9;box-shadow:0 0 0 3px #159be51c,inset 3px 3px 7p
 const SUPABASE_URL="https://utveihgnzxjkbbyulcco.supabase.co";
 const SUPABASE_KEY="sb_publishable_51FXdvtDDq2Bfm_SeTe4tA_De48OiMd";
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null,currentConversation=null,authMode="login",allConversations=[];
+let currentUser=null,currentConversation=null,authMode="login",allConversations=[],demoConversation=false,demoMessages=[];
 const el=id=>document.getElementById(id);
 const setText=(id,value)=>el(id).textContent=value||"";
 
@@ -451,7 +451,34 @@ function filterChats(){
  const q=el("quickSearch").value.trim().toLowerCase();
  renderConversations(allConversations.filter(c=>(c.title||"محادثة").toLowerCase().includes(q)));
 }
+
+/* معاينة محادثة محلية: لا تحفظ ولا ترسل رسائل حقيقية */
+function openDemoConversation(){
+ if(!currentUser)return;
+ demoConversation=true;currentConversation=null;
+ setText("chatTitle","محادثة تجريبية");
+ setText("chatSubtitle","معاينة التصميم — الرسائل لا تُحفظ");
+ setText("chatAvatar","T");
+ demoMessages=[
+  {sender_id:"demo-other",body:"مرحباً بك في تسواهن ✦",created_at:new Date(Date.now()-120000).toISOString()},
+  {sender_id:currentUser.id,body:"هذه معاينة لفقاعات المحادثة ثلاثية الأبعاد.",created_at:new Date(Date.now()-60000).toISOString()},
+  {sender_id:"demo-other",body:"يمكنك تجربة الكتابة والإرسال هنا. كل شيء تجريبي فقط.",created_at:new Date().toISOString()}
+ ];
+ el("messageInput").disabled=false;
+ el("sendButton").disabled=false;
+ el("chatScreen").classList.remove("hidden");
+ renderDemoMessages();
+ setText("chatStatus","معاينة محلية — لن تُرسل رسائل حقيقية");
+}
+function renderDemoMessages(){
+ const box=el("messages");
+ box.innerHTML="";
+ demoMessages.forEach(addMessageBubble);
+ box.scrollTop=box.scrollHeight;
+}
+
 async function openConversation(id,name){
+ demoConversation=false;
  currentConversation=id;
  setText("chatTitle",name||"محادثة تسواهن");
  setText("chatSubtitle","محادثة نصية");
@@ -463,6 +490,11 @@ async function openConversation(id,name){
 }
 function closeChat(){el("chatScreen").classList.add("hidden")}
 async function loadMessages(){
+ if(demoConversation){
+  renderDemoMessages();
+  setText("chatStatus","معاينة محلية — لن تُرسل رسائل حقيقية");
+  return;
+ }
  if(!currentConversation)return;
  const box=el("messages");setText("chatStatus","جارٍ تحميل الرسائل...");
  const {data,error}=await client.from("messages").select("id,sender_id,body,created_at").eq("conversation_id",currentConversation).order("created_at",{ascending:true}).limit(100);
@@ -470,7 +502,8 @@ async function loadMessages(){
  box.innerHTML="";
  if(!data?.length)box.innerHTML='<div class="empty">هذه بداية المحادثة ✦<br>أرسل أول رسالة</div>';
  else data.forEach(addMessageBubble);
- box.scrollTop=box.scrollHeight;setText("chatStatus","");
+ box.scrollTop=box.scrollHeight;
+ setText("chatStatus","");
 }
 function addMessageBubble(message){
  const box=el("messages"),bubble=document.createElement("div");
@@ -481,6 +514,16 @@ function addMessageBubble(message){
  bubble.append(body,time);box.append(bubble);
 }
 async function sendMessage(){
+ if(demoConversation){
+  const input=el("messageInput"),body=input.value.trim();
+  if(!body)return;
+  if(body.length>10000){setText("chatStatus","الرسالة أطول من الحد المسموح");return}
+  demoMessages.push({sender_id:currentUser.id,body,created_at:new Date().toISOString()});
+  input.value="";
+  renderDemoMessages();
+  setText("chatStatus","أُضيفت الرسالة للمعاينة فقط ولم تُرسل");
+  return;
+ }
  if(!currentConversation||!currentUser)return;
  const input=el("messageInput"),body=input.value.trim();if(!body)return;
  if(body.length>10000){setText("chatStatus","الرسالة أطول من الحد المسموح");return}
