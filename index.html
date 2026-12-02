@@ -50,7 +50,7 @@ input:focus{border-color:#168cff;box-shadow:0 0 0 3px #168cff20}
  box-shadow:0 7px 22px #087bff35;
 }
 .main-btn:disabled{opacity:.5}
-.message{margin-top:15px;text-align:center;font-size:14px;line-height:1.8;color:#8fcaff}
+.message{margin-top:15px;text-align:center;font-size:14px;line-height:1.8;color:#8fcaff;overflow-wrap:anywhere}
 .error{color:#ff8585}
 .hidden{display:none!important}
 .profile{text-align:center}
@@ -104,6 +104,7 @@ input:focus{border-color:#168cff;box-shadow:0 0 0 3px #168cff20}
   <h2 id="welcomeName">مرحبًا بك</h2>
   <div class="status">● حسابك متصل</div>
   <p class="subtitle" id="profileEmail"></p>
+  <div id="profileMessage" class="message"></div>
   <button class="logout" id="logoutBtn" type="button">تسجيل الخروج</button>
  </section>
 
@@ -127,22 +128,23 @@ const submitBtn = document.getElementById("submitBtn");
 const message = document.getElementById("message");
 const authPanel = document.getElementById("authPanel");
 const profilePanel = document.getElementById("profilePanel");
+const profileMessage = document.getElementById("profileMessage");
 
 let mode = "login";
 
-function showMessage(text, error=false){
+function showMessage(text,error=false){
  message.textContent = text;
  message.className = error ? "message error" : "message";
 }
 
 function setMode(newMode){
  mode = newMode;
- loginTab.classList.toggle("active", mode === "login");
- signupTab.classList.toggle("active", mode === "signup");
- nameField.classList.toggle("hidden", mode !== "signup");
- submitBtn.textContent = mode === "login" ? "دخول إلى تسواهن" : "إنشاء حساب جديد";
+ loginTab.classList.toggle("active",mode==="login");
+ signupTab.classList.toggle("active",mode==="signup");
+ nameField.classList.toggle("hidden",mode!=="signup");
+ submitBtn.textContent = mode==="login" ? "دخول إلى تسواهن" : "إنشاء حساب جديد";
  document.getElementById("password").autocomplete =
-  mode === "login" ? "current-password" : "new-password";
+  mode==="login" ? "current-password" : "new-password";
  showMessage("");
 }
 
@@ -157,20 +159,30 @@ async function saveProfile(user){
 
  const username = "user_" + user.id.replaceAll("-","").slice(0,12);
 
- const {error} = await client.from("profiles").upsert({
-  id:user.id,
-  username:username,
-  display_name:displayName,
-  status:"متاح"
- },{onConflict:"id"});
+ const {data,error} = await client
+  .from("profiles")
+  .upsert({
+   id:user.id,
+   username:username,
+   display_name:displayName,
+   status:"متاح"
+  },{onConflict:"id"})
+  .select("id,username,display_name,status")
+  .single();
 
- if(error) console.error("Profile save error:",error.message);
+ if(error) throw error;
+ return data;
 }
 
 function showProfile(user){
  authPanel.classList.add("hidden");
  profilePanel.classList.remove("hidden");
- const name = user.user_metadata?.display_name || "مستخدم تسواهن";
+
+ const name =
+  user.user_metadata?.display_name ||
+  user.email?.split("@")[0] ||
+  "مستخدم تسواهن";
+
  document.getElementById("welcomeName").textContent = "مرحبًا، " + name;
  document.getElementById("profileEmail").textContent = user.email || "";
 }
@@ -178,6 +190,23 @@ function showProfile(user){
 function showAuth(){
  profilePanel.classList.add("hidden");
  authPanel.classList.remove("hidden");
+}
+
+async function completeLogin(user){
+ showProfile(user);
+ profileMessage.textContent = "جارٍ حفظ الملف الشخصي...";
+ profileMessage.className = "message";
+
+ try{
+  await saveProfile(user);
+  profileMessage.textContent = "تم حفظ الملف الشخصي بنجاح.";
+  profileMessage.className = "message";
+ }catch(error){
+  profileMessage.textContent =
+   "تعذر حفظ الملف الشخصي: " + (error.message || "خطأ غير معروف");
+  profileMessage.className = "message error";
+  console.error("Profile save error:",error);
+ }
 }
 
 authForm.addEventListener("submit",async(event)=>{
@@ -191,7 +220,7 @@ authForm.addEventListener("submit",async(event)=>{
  showMessage("جارٍ تنفيذ طلبك...");
 
  try{
-  if(mode === "signup"){
+  if(mode==="signup"){
    if(!displayName){
     showMessage("اكتب الاسم الظاهر أولًا.",true);
     return;
@@ -200,18 +229,15 @@ authForm.addEventListener("submit",async(event)=>{
    const {data,error} = await client.auth.signUp({
     email,
     password,
-    options:{
-     data:{display_name:displayName}
-    }
+    options:{data:{display_name:displayName}}
    });
 
    if(error) throw error;
 
    if(data.session && data.user){
-    await saveProfile(data.user);
-    showProfile(data.user);
+    await completeLogin(data.user);
    }else{
-    showMessage("تم إنشاء الحساب. افتح بريدك الإلكتروني وأكّد التسجيل، ثم ارجع وسجّل الدخول.");
+    showMessage("تم إنشاء الحساب. يمكنك الآن تسجيل الدخول.");
     setMode("login");
    }
 
@@ -221,13 +247,12 @@ authForm.addEventListener("submit",async(event)=>{
    });
 
    if(error) throw error;
-
-   await saveProfile(data.user);
-   showProfile(data.user);
+   await completeLogin(data.user);
   }
 
  }catch(error){
   showMessage(error.message || "حدث خطأ. حاول مرة أخرى.",true);
+  console.error("Authentication error:",error);
  }finally{
   submitBtn.disabled = false;
  }
@@ -235,24 +260,29 @@ authForm.addEventListener("submit",async(event)=>{
 
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
  const {error} = await client.auth.signOut();
+
  if(error){
-  showMessage(error.message,true);
+  profileMessage.textContent = error.message;
+  profileMessage.className = "message error";
   return;
  }
+
  authForm.reset();
+ profileMessage.textContent = "";
  setMode("login");
  showAuth();
 });
 
 async function checkSession(){
- const {data,error} = await client.auth.getSession();
- if(error){
-  showMessage("تعذر التحقق من الجلسة.",true);
-  return;
- }
- if(data.session?.user){
-  await saveProfile(data.session.user);
-  showProfile(data.session.user);
+ try{
+  const {data,error} = await client.auth.getSession();
+  if(error) throw error;
+
+  if(data.session?.user){
+   await completeLogin(data.session.user);
+  }
+ }catch(error){
+  console.error("Session error:",error);
  }
 }
 
