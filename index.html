@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,502 +7,101 @@
 <title>TSWAHAN | تسواهن</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
- --bg:#080d14;
- --blue:#35b4ff;
- --silver:#dce9f6;
- --muted:#91a4b8;
- --line:#ffffff18;
- --shadow:8px 8px 18px #03070c,-4px -4px 13px #1b2b3d;
-}
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;color:#edf6ff;
- font-family:Tajawal,sans-serif;
- background:radial-gradient(ellipse at 10% 0%,#087fc333,transparent 40%),radial-gradient(ellipse at 90% 100%,#174d7833,transparent 40%),var(--bg)
-}
-button,input{font:inherit}
-button{color:inherit;cursor:pointer;transition:.2s}
-button:active{transform:scale(.96)}
-button:disabled{opacity:.5}
-.hidden{display:none!important}
+:root{--bg:#080d14;--blue:#35b4ff;--silver:#dce9f6;--muted:#91a4b8;--line:#ffffff18;--shadow:8px 8px 18px #03070c,-4px -4px 13px #1b2b3d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#edf6ff;font-family:Tajawal,sans-serif;background:radial-gradient(ellipse at 10% 0%,#087fc333,transparent 40%),radial-gradient(ellipse at 90% 100%,#174d7833,transparent 40%),var(--bg)}
+button,input{font:inherit}button{color:inherit;cursor:pointer;transition:.2s}button:active{transform:scale(.96)}button:disabled{opacity:.5}.hidden{display:none!important}
 .app{max-width:850px;margin:auto;min-height:100vh;padding:12px 12px 100px}
-.topbar{
- display:flex;align-items:center;justify-content:space-between;
- padding:13px 15px;margin-bottom:15px;
- border:1px solid var(--line);border-radius:22px;
- background:linear-gradient(145deg,#1b2b3e,#0c141f);
- box-shadow:var(--shadow)
-}
-.brand{display:flex;align-items:center;gap:11px}
-.logo{
- width:45px;height:45px;border-radius:15px;display:grid;
- place-items:center;font-size:23px;font-weight:900;color:#9bdeff;
- background:linear-gradient(145deg,#2a4965,#0b1521);
- border:1px solid #5a8db355;
- box-shadow:inset 3px 3px 7px #52718b,inset -4px -4px 8px #050a10,0 0 17px #159ce533
-}
-.brand strong{font-size:20px;letter-spacing:1.5px}
-.brand small{display:block;color:var(--muted);font-size:11px}
-.top-actions{display:flex;gap:8px}
-.icon-btn,.nav-tab,.action-btn{
- border:1px solid var(--line);border-radius:14px;
- background:linear-gradient(145deg,#203147,#0d1723);
- box-shadow:4px 4px 9px #05080d,-2px -2px 7px #24364a
-}
-.icon-btn{width:42px;height:42px;font-size:18px}
-.section-tabs{
- display:flex;gap:8px;overflow-x:auto;padding:3px 2px 13px;
- scrollbar-width:none
-}
-.section-tabs::-webkit-scrollbar{display:none}
-.nav-tab{
- flex:1;min-width:76px;padding:11px 8px;color:#a9bbce;
- font-size:13px;white-space:nowrap
-}
-.nav-tab.active{
- color:#a5e0ff;border-color:#299fe0;
- background:linear-gradient(145deg,#17466a,#10263c);
- box-shadow:inset 2px 2px 5px #34709a,0 0 15px #159be52b
-}
-.glass-card{
- border:1px solid #ffffff17;border-radius:22px;
- background:linear-gradient(145deg,rgba(29,45,64,.88),rgba(10,18,28,.88));
- box-shadow:var(--shadow),inset 1px 1px 1px #ffffff10;
- backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
-}
-.section-heading{
- display:flex;align-items:center;justify-content:space-between;
- margin:17px 3px 12px
-}
-.section-heading h2{font-size:17px;margin:0}
-.section-heading span{font-size:11px;color:var(--blue);letter-spacing:1px}
-.my-profile{display:flex;align-items:center;gap:12px;padding:13px;margin-bottom:15px}
-.avatar{
- width:49px;height:49px;flex-shrink:0;border-radius:17px;
- display:grid;place-items:center;font-weight:900;font-size:20px;
- color:#a7e0ff;background:linear-gradient(145deg,#2a5272,#102239);
- border:1px solid #72b8e333;
- box-shadow:inset 3px 3px 7px #527b9a,inset -4px -4px 8px #07101b,0 4px 12px #03070c
-}
-.avatar.small{width:43px;height:43px;border-radius:15px;font-size:17px}
-.profile-info,.person-info{flex:1;min-width:0}
-.profile-info strong,.person-info strong{
- display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
-}
-.profile-info small,.person-info small{
- display:block;color:var(--muted);font-size:12px;margin-top:4px
-}
-.action-btn{padding:9px 12px;font-size:12px}
-.status-strip{
- display:flex;gap:13px;overflow-x:auto;padding:8px 3px 15px;
- scrollbar-width:none
-}
-.status-person{min-width:69px;text-align:center;background:none;border:0;padding:3px}
-.status-ring{
- width:61px;height:61px;margin:auto auto 7px;padding:3px;
- border-radius:50%;background:linear-gradient(135deg,#37b9ff,#8ce3ff,#1766b5);
- box-shadow:0 0 14px #159be533,4px 4px 9px #03070c
-}
-.status-ring .avatar{width:100%;height:100%;border-radius:50%;border:2px solid #111c29}
-.status-person small{display:block;color:#c5d3e1;font-size:11px;white-space:nowrap}
-.add-status{
- width:61px;height:61px;margin:auto auto 7px;border-radius:50%;
- display:grid;place-items:center;font-size:26px;color:#8dd8ff;
- background:linear-gradient(145deg,#20374d,#0b1521);
- border:1px solid #4e85aa66;
- box-shadow:inset 3px 3px 7px #3b5c77,inset -4px -4px 8px #050a10,var(--shadow)
-}
-.search-box{display:flex;gap:9px;margin:12px 0}
-.search-input,.message-input,.field input{
- width:100%;padding:13px 14px;border:1px solid #34485d;
- border-radius:14px;outline:none;color:#fff;background:rgba(5,12,20,.78);
- box-shadow:inset 4px 4px 9px #03070c,inset -2px -2px 7px #1a2a3b
-}
-input:focus{
- border-color:#269fe9;
- box-shadow:0 0 0 3px #159be51c,inset 3px 3px 7px #05080d
-}
-.search-box button,.primary{
- border:1px solid #399edb;border-radius:14px;padding:12px 16px;
- background:linear-gradient(145deg,#168edb,#07549a);
- box-shadow:5px 5px 12px #050a10,-2px -2px 8px #1d354a,0 0 18px #078be52b;
- font-weight:800
-}
-.primary{width:100%;padding:14px;font-size:16px}
-.person-list,.chat-list{display:flex;flex-direction:column;gap:9px}
-.person-card,.chat-card{
- width:100%;display:flex;align-items:center;gap:12px;text-align:right;
- padding:12px;border:1px solid #ffffff14;border-radius:19px;
- background:linear-gradient(145deg,#1b2b3e,#0d1723);
- box-shadow:5px 5px 11px #03070c,-3px -3px 8px #1d2d40,inset 1px 1px 1px #ffffff0b
-}
-.person-card:hover,.chat-card:hover{border-color:#299fe0;transform:translateY(-2px)}
-.chat-card .preview{
- display:block;color:#9aadc0;font-size:12px;margin-top:4px;
- overflow:hidden;text-overflow:ellipsis;white-space:nowrap
-}
-.chat-meta{margin-right:auto;text-align:left;color:#93a7ba;font-size:10px;white-space:nowrap}
-.empty{text-align:center;color:var(--muted);padding:35px 12px;line-height:2}
-.notice{min-height:20px;color:#8bd5ff;font-size:12px;margin:8px 3px}
-.screen{display:none}
-.screen.active{display:block}
-
-/* شريط التنقل الزجاجي */
-.bottom-nav{
- position:fixed;z-index:50;
- bottom:calc(12px + env(safe-area-inset-bottom));
- left:50%;transform:translateX(-50%);
- width:min(590px,calc(100% - 28px));
- display:flex;justify-content:space-around;align-items:center;gap:5px;
- padding:10px 8px calc(10px + env(safe-area-inset-bottom));
- border:1px solid rgba(190,224,255,.28);border-radius:26px;
- background:linear-gradient(145deg,rgba(49,70,91,.72),rgba(7,15,25,.88) 58%,rgba(22,42,61,.78));
- box-shadow:0 16px 34px #000b,inset 2px 2px 3px #ffffff24,inset -3px -3px 8px #02070d,0 0 22px #168bd51c;
- -webkit-backdrop-filter:blur(28px) saturate(155%);
- backdrop-filter:blur(28px) saturate(155%)
-}
-.bottom-item{
- position:relative;flex:1;min-width:0;border:1px solid transparent;
- border-radius:17px;background:transparent;color:#9aafc3;
- display:flex;flex-direction:column;align-items:center;gap:5px;
- font-size:10px;font-weight:700;padding:6px 2px 5px;
- text-shadow:0 1px 2px #000;
- transition:transform .22s ease,color .22s ease,background .22s ease,box-shadow .22s ease
-}
-.bottom-item b{
- width:37px;height:34px;display:grid;place-items:center;
- border:1px solid rgba(196,222,245,.17);border-radius:12px;
- font-size:20px;font-weight:500;color:#b9cde0;
- background:linear-gradient(145deg,#31465b,#111d2b 68%);
- box-shadow:4px 5px 8px #03070c,-2px -2px 6px #52677b55,inset 1px 1px 2px #ffffff20,inset -2px -2px 4px #03080e
-}
-.bottom-item.active{
- color:#a8e2ff;border-color:#58bfff38;
- background:linear-gradient(145deg,rgba(38,93,130,.38),rgba(10,27,43,.36));
- box-shadow:inset 2px 2px 5px #07111c,0 0 13px #159be51b;
- text-shadow:0 0 10px #39baff88
-}
-.bottom-item.active b{
- color:#e1f6ff;border-color:#75ceff88;
- background:linear-gradient(145deg,#258bc2,#123b5c 65%,#0b2034);
- box-shadow:inset 2px 2px 4px #8edbff66,inset -3px -3px 5px #061321,0 5px 12px #02070d,0 0 18px #159be566;
- transform:translateY(-3px)
-}
-.bottom-item:active{transform:translateY(1px) scale(.96)}
-@media(max-width:380px){
- .bottom-nav{gap:2px;padding-left:5px;padding-right:5px}
- .bottom-item{font-size:9px}
- .bottom-item b{width:33px;height:31px;font-size:18px}
-}
-
-/* تسجيل الدخول */
-.auth-wrap{
- width:min(430px,92%);margin:7vh auto;padding:27px 22px;
- border:1px solid var(--line);border-radius:27px;
- background:linear-gradient(145deg,#172638,#0c131d);
- box-shadow:var(--shadow),0 0 35px #0788df18
-}
-.auth-brand{text-align:center;margin-bottom:24px}
-.auth-brand .logo{width:78px;height:78px;margin:0 auto 12px;border-radius:25px;font-size:36px}
-.auth-brand h1{margin:0;font-size:29px;letter-spacing:2px}
-.auth-brand p{margin:5px;color:var(--muted);font-size:13px}
-.auth-tabs{display:flex;gap:9px;margin-bottom:20px}
-.auth-tab{
- flex:1;padding:12px;border:1px solid var(--line);border-radius:13px;
- background:#101925;color:#a8b8ca
-}
-.auth-tab.active{color:#91d8ff;border-color:#268ed2;background:linear-gradient(145deg,#173b59,#10243a)}
-.field{margin:13px 0}
-.field label{display:block;color:#b6c6d8;margin-bottom:7px;font-size:13px}
-.field input{width:100%}
-.status-msg{text-align:center;color:#77caff;font-size:13px;margin-top:12px;min-height:22px}
-.note{color:var(--muted);font-size:12px;text-align:center;line-height:1.8}
-
-/* نافذة المحادثة - أصبحت أعلى من القائمة السفلية */
-.chat-screen{
- position:fixed;inset:0;z-index:80;padding:12px;
- background:rgba(4,9,15,.82);
- backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
-}
-.chat-window{
- width:min(850px,100%);height:100%;max-height:900px;margin:auto;
- display:flex;flex-direction:column;padding:13px;
- border:1px solid #ffffff20;border-radius:25px;
- background:linear-gradient(145deg,rgba(25,40,57,.96),rgba(7,14,23,.96));
- box-shadow:0 20px 60px #000b,inset 1px 1px 1px #ffffff12
-}
-.chat-header{
- display:flex;align-items:center;gap:11px;padding:4px 2px 13px;
- border-bottom:1px solid var(--line)
-}
-.chat-header-info{flex:1;min-width:0}
-.chat-header-info strong{display:block}
-.chat-header-info small{display:block;color:#75caff;font-size:11px;margin-top:4px}
-.chat-header button{
- padding:9px 12px;border-radius:12px;border:1px solid var(--line);
- background:#17283a
-}
-.messages{
- flex:1;overflow-y:auto;display:flex;flex-direction:column;
- gap:16px;padding:22px 8px;scroll-behavior:smooth;
- background:radial-gradient(ellipse at 50% 20%,#278fc51c,transparent 65%),rgba(5,12,20,.18);
- border-radius:20px
-}
-.bubble{
- position:relative;isolation:isolate;max-width:82%;min-width:65px;
- padding:13px 16px 10px;border-radius:20px;
- border:1px solid #ffffff17;
- background:linear-gradient(145deg,#26394e,#111d2a);
- box-shadow:6px 6px 12px #03070c,-3px -3px 8px #26394b,inset 1px 1px 1px #ffffff10;
- overflow-wrap:anywhere;line-height:1.7;
- backdrop-filter:blur(22px) saturate(155%);
- -webkit-backdrop-filter:blur(22px) saturate(155%);
- transition:transform .2s ease,box-shadow .2s ease
-}
-.bubble:before{
- content:"";position:absolute;z-index:-1;inset:1px 1px auto;height:45%;
- border-radius:19px 19px 50% 50%;
- background:linear-gradient(180deg,#ffffff20,transparent);
- pointer-events:none
-}
-.bubble.mine{
- align-self:flex-start;border:1px solid #56c4ff66;
- background:linear-gradient(145deg,rgba(30,139,202,.94),rgba(9,48,79,.96));
- box-shadow:7px 8px 17px #02060c,-3px -3px 9px #315d7a66,inset 2px 2px 4px #ffffff30,inset -3px -3px 6px #061a2b;
- border-bottom-left-radius:6px
-}
-.bubble.theirs{
- align-self:flex-end;border:1px solid #c5ddf32b;
- background:linear-gradient(145deg,rgba(48,67,88,.94),rgba(13,24,37,.97));
- box-shadow:7px 8px 17px #02060c,-3px -3px 9px #35485c66,inset 2px 2px 4px #ffffff20,inset -3px -3px 6px #060d16;
- border-bottom-right-radius:6px
-}
-.bubble:active{transform:scale(.985)}
-.bubble time{
- display:block;color:#b1c9dc;font-size:10px;margin-top:5px;
- text-align:left;opacity:.8;letter-spacing:.2px
-}
-
-/* شريط الكتابة وأزرار الكاميرا والمرفقات */
-.send-row{
- display:flex;align-items:center;gap:8px;
- padding:13px 2px 3px;border-top:1px solid var(--line)
-}
-.message-input{
- flex:1;min-width:0;min-height:49px;border-radius:17px;
- background:linear-gradient(145deg,#101e2d,#070e17);
- border:1px solid #8ab8dc30;
- box-shadow:inset 4px 4px 9px #02060b,inset -2px -2px 7px #26394c
-}
-.media-btn{
- width:43px;height:45px;flex-shrink:0;
- display:grid;place-items:center;
- border:1px solid #8ab8dc44;border-radius:15px;
- color:#d9efff;font-size:19px;
- background:linear-gradient(145deg,#263e55,#0b1724);
- box-shadow:5px 5px 10px #02060b,-2px -2px 7px #30465b,inset 1px 1px 3px #ffffff24,inset -2px -2px 4px #03080e
-}
-.media-btn:active{
- transform:translateY(2px) scale(.96);
- box-shadow:inset 3px 3px 7px #03070c
-}
-.camera-btn{border-color:#45b9f966;color:#9cdeff}
-.send-btn{
- width:52px;height:49px;flex-shrink:0;
- border:1px solid #7bd0ff88;border-radius:17px;
- color:#e4f6ff;background:linear-gradient(145deg,#219fe5,#07518d);
- box-shadow:5px 6px 12px #02060b,inset 2px 2px 4px #ffffff45,inset -3px -3px 5px #06345a;
- font-size:20px
-}
-.chat-status{color:#83cfff;font-size:12px;min-height:18px;padding-top:7px}
-@media(max-width:380px){
- .send-row{gap:6px}
- .media-btn{width:38px;height:42px;font-size:17px}
- .send-btn{width:45px}
-}
-
-/* النوافذ */
-.overlay{
- position:fixed;inset:0;z-index:90;display:flex;
- align-items:center;justify-content:center;padding:18px;
- background:#02070dcc;backdrop-filter:blur(18px);
- -webkit-backdrop-filter:blur(18px)
-}
-.overlay-card{
- width:min(440px,100%);max-height:85vh;overflow:auto;padding:20px;
- border:1px solid #ffffff22;border-radius:24px;
- background:linear-gradient(145deg,#1b2b3eeb,#0b1420ee);
- box-shadow:0 20px 55px #000b,var(--shadow)
-}
-.overlay-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.overlay-title h3{margin:0}
-.close-btn{border:1px solid var(--line);background:#18283a;border-radius:11px;padding:8px 12px}
-
-/* العمق ثلاثي الأبعاد */
-.auth-tab,.chat-header button,.close-btn{
- border:1px solid rgba(190,220,245,.22);
- background:linear-gradient(145deg,#263d55,#0c1724);
- box-shadow:5px 5px 10px #03070c,-3px -3px 8px #263b50,inset 1px 1px 2px #ffffff20,inset -2px -2px 4px #050b12;
- transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,filter .2s ease
-}
-.auth-tab.active,.chat-header button:focus-visible,.close-btn:focus-visible{
- border-color:#55bfff88;box-shadow:inset 2px 2px 5px #07111c,0 0 15px #159be533
-}
-.icon-btn,.nav-tab,.action-btn,.person-card,.chat-card,.status-ring,.add-status,.avatar,.logo,.primary,.search-box button{
- transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,filter .2s ease
-}
-.icon-btn:hover,.nav-tab:hover,.action-btn:hover,.person-card:hover,.chat-card:hover,.status-person:hover .status-ring,.add-status:hover{filter:brightness(1.12)}
-.icon-btn:active,.nav-tab:active,.action-btn:active,.person-card:active,.chat-card:active,.auth-tab:active,.chat-header button:active,.close-btn:active,.send-btn:active,.primary:active{
- transform:translateY(2px) scale(.97);
- box-shadow:inset 3px 3px 7px #03070c,inset -1px -1px 3px #ffffff20
-}
-.avatar,.logo{position:relative;overflow:hidden}
-.avatar:after,.logo:after{
- content:"";position:absolute;inset:1px 1px auto;height:42%;
- border-radius:inherit;background:linear-gradient(180deg,#ffffff20,transparent);
- pointer-events:none
-}
-.glass-card,.overlay-card,.chat-window{
- border-color:rgba(190,220,245,.2);
- box-shadow:10px 12px 24px #02060b,-4px -4px 12px #1b2b3d,inset 1px 1px 2px #ffffff18
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
-}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;margin-bottom:15px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#1b2b3e,#0c141f);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;font-size:23px;font-weight:900;color:#9bdeff;background:linear-gradient(145deg,#2a4965,#0b1521);border:1px solid #5a8db355;box-shadow:inset 3px 3px 7px #52718b,inset -4px -4px 8px #050a10,0 0 17px #159ce533}
+.brand strong{font-size:20px;letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:11px}
+.top-actions{display:flex;gap:8px}.icon-btn,.nav-tab,.action-btn{border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#203147,#0d1723);box-shadow:4px 4px 9px #05080d,-2px -2px 7px #24364a}.icon-btn{width:42px;height:42px;font-size:18px}
+.section-tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 13px;scrollbar-width:none}.section-tabs::-webkit-scrollbar{display:none}.nav-tab{flex:1;min-width:76px;padding:11px 8px;color:#a9bbce;font-size:13px;white-space:nowrap}.nav-tab.active{color:#a5e0ff;border-color:#299fe0;background:linear-gradient(145deg,#17466a,#10263c);box-shadow:inset 2px 2px 5px #34709a,0 0 15px #159be52b}
+.glass-card{border:1px solid #ffffff17;border-radius:22px;background:linear-gradient(145deg,rgba(29,45,64,.88),rgba(10,18,28,.88));box-shadow:var(--shadow),inset 1px 1px 1px #ffffff10;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:17px 3px 12px}.section-heading h2{font-size:17px;margin:0}.section-heading span{font-size:11px;color:var(--blue);letter-spacing:1px}
+.my-profile{display:flex;align-items:center;gap:12px;padding:13px;margin-bottom:15px}.avatar{width:49px;height:49px;flex-shrink:0;border-radius:17px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#a7e0ff;background:linear-gradient(145deg,#2a5272,#102239);border:1px solid #72b8e333;box-shadow:inset 3px 3px 7px #527b9a,inset -4px -4px 8px #07101b,0 4px 12px #03070c}.avatar.small{width:43px;height:43px;border-radius:15px;font-size:17px}
+.profile-info,.person-info{flex:1;min-width:0}.profile-info strong,.person-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile-info small,.person-info small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.action-btn{padding:9px 12px;font-size:12px}.status-strip{display:flex;gap:13px;overflow-x:auto;padding:8px 3px 15px;scrollbar-width:none}.status-person{min-width:69px;text-align:center;background:none;border:0;padding:3px}.status-ring{width:61px;height:61px;margin:auto auto 7px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#37b9ff,#8ce3ff,#1766b5);box-shadow:0 0 14px #159be533,4px 4px 9px #03070c}.status-ring .avatar{width:100%;height:100%;border-radius:50%;border:2px solid #111c29}.status-person small{display:block;color:#c5d3e1;font-size:11px;white-space:nowrap}.add-status{width:61px;height:61px;margin:auto auto 7px;border-radius:50%;display:grid;place-items:center;font-size:26px;color:#8dd8ff;background:linear-gradient(145deg,#20374d,#0b1521);border:1px solid #4e85aa66;box-shadow:inset 3px 3px 7px #3b5c77,inset -4px -4px 8px #050a10,var(--shadow)}
+.search-box{display:flex;gap:9px;margin:12px 0}.search-input,.message-input,.field input{width:100%;padding:13px 14px;border:1px solid #34485d;border-radius:14px;outline:none;color:#fff;background:rgba(5,12,20,.78);box-shadow:inset 4px 4px 9px #03070c,inset -2px -2px 7px #1a2a3b}input:focus{border-color:#269fe9;box-shadow:0 0 0 3px #159be51c,inset 3px 3px 7px #05080d}
+.search-box button,.primary{border:1px solid #399edb;border-radius:14px;padding:12px 16px;background:linear-gradient(145deg,#168edb,#07549a);box-shadow:5px 5px 12px #050a10,-2px -2px 8px #1d354a,0 0 18px #078be52b;font-weight:800}.primary{width:100%;padding:14px;font-size:16px}
+.person-list,.chat-list{display:flex;flex-direction:column;gap:9px}.person-card,.chat-card{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:12px;border:1px solid #ffffff14;border-radius:19px;background:linear-gradient(145deg,#1b2b3e,#0d1723);box-shadow:5px 5px 11px #03070c,-3px -3px 8px #1d2d40,inset 1px 1px 1px #ffffff0b}.person-card:hover,.chat-card:hover{border-color:#299fe0;transform:translateY(-2px)}.chat-card .preview{display:block;color:#9aadc0;font-size:12px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat-meta{margin-right:auto;text-align:left;color:#93a7ba;font-size:10px;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:35px 12px;line-height:2}.notice{min-height:20px;color:#8bd5ff;font-size:12px;margin:8px 3px}.screen{display:none}.screen.active{display:block}
+.bottom-nav{position:fixed;z-index:10;bottom:10px;left:50%;transform:translateX(-50%);width:min(600px,calc(100% - 24px));display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));border:1px solid #ffffff22;border-radius:22px;background:rgba(11,20,31,.83);box-shadow:0 10px 30px #0009,inset 1px 1px 1px #ffffff15;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.bottom-item{flex:1;border:0;background:transparent;color:#8fa5ba;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:5px 2px}.bottom-item b{font-size:20px;font-weight:500}.bottom-item.active{color:#75ceff;text-shadow:0 0 12px #26aaff88}
+.auth-wrap{width:min(430px,92%);margin:7vh auto;padding:27px 22px;border:1px solid var(--line);border-radius:27px;background:linear-gradient(145deg,#172638,#0c131d);box-shadow:var(--shadow),0 0 35px #0788df18}.auth-brand{text-align:center;margin-bottom:24px}.auth-brand .logo{width:78px;height:78px;margin:0 auto 12px;border-radius:25px;font-size:36px}.auth-brand h1{margin:0;font-size:29px;letter-spacing:2px}.auth-brand p{margin:5px;color:var(--muted);font-size:13px}.auth-tabs{display:flex;gap:9px;margin-bottom:20px}.auth-tab{flex:1;padding:12px;border:1px solid var(--line);border-radius:13px;background:#101925;color:#a8b8ca}.auth-tab.active{color:#91d8ff;border-color:#268ed2;background:linear-gradient(145deg,#173b59,#10243a)}.field{margin:13px 0}.field label{display:block;color:#b6c6d8;margin-bottom:7px;font-size:13px}.status-msg{text-align:center;color:#77caff;font-size:13px;margin-top:12px;min-height:22px}.note{color:var(--muted);font-size:12px;text-align:center;line-height:1.8}
+.chat-screen{position:fixed;inset:0;z-index:30;padding:12px;background:rgba(4,9,15,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}.chat-window{width:min(850px,100%);height:100%;max-height:900px;margin:auto;display:flex;flex-direction:column;padding:13px;border:1px solid #ffffff20;border-radius:25px;background:linear-gradient(145deg,rgba(25,40,57,.96),rgba(7,14,23,.96));box-shadow:0 20px 60px #000b,inset 1px 1px 1px #ffffff12}.chat-header{display:flex;align-items:center;gap:11px;padding:4px 2px 13px;border-bottom:1px solid var(--line)}.chat-header-info{flex:1;min-width:0}.chat-header-info strong{display:block}.chat-header-info small{display:block;color:#75caff;font-size:11px;margin-top:4px}.chat-header button{padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:#17283a}
+.messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:18px 4px;scroll-behavior:smooth;background:radial-gradient(ellipse at center,#1b31451c,transparent 70%)}
+.bubble{max-width:83%;padding:12px 15px;border-radius:19px;border:1px solid #ffffff17;background:linear-gradient(145deg,#26394e,#111d2a);box-shadow:6px 6px 12px #03070c,-3px -3px 8px #26394b,inset 1px 1px 1px #ffffff10;overflow-wrap:anywhere;line-height:1.7}.bubble.mine{align-self:flex-start;border-color:#369edc66;background:linear-gradient(145deg,#17649a,#10304c);box-shadow:5px 5px 12px #03070c,-2px -2px 7px #285575,0 0 14px #168ddd20,inset 1px 1px 1px #ffffff20;border-bottom-left-radius:6px}.bubble.theirs{align-self:flex-end;border-bottom-right-radius:6px}.bubble time{display:block;color:#b1c9dc;font-size:10px;margin-top:5px;text-align:left}
+.send-row{display:flex;gap:9px;padding-top:12px;border-top:1px solid var(--line)}.message-input{flex:1;min-width:0}.send-btn{width:51px;flex-shrink:0;border:1px solid #399edb;border-radius:15px;background:linear-gradient(145deg,#168edb,#07549a);box-shadow:4px 4px 9px #05080d,-2px -2px 6px #1b2938;font-size:20px}.chat-status{color:#83cfff;font-size:12px;min-height:18px;padding-top:7px}
+.overlay{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:18px;background:#02070dcc;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.overlay-card{width:min(440px,100%);max-height:85vh;overflow:auto;padding:20px;border:1px solid #ffffff22;border-radius:24px;background:linear-gradient(145deg,#1b2b3eeb,#0b1420ee);box-shadow:0 20px 55px #000b,var(--shadow)}.overlay-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.overlay-title h3{margin:0}.close-btn{border:1px solid var(--line);background:#18283a;border-radius:11px;padding:8px 12px}
 @media(min-width:760px){.app{padding-top:20px}.chat-screen{padding:25px}}
+
+/* TSWAHAN Settings Drawer */
+.settings-backdrop{position:fixed;inset:0;z-index:60;background:rgba(2,7,14,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .28s}
+.settings-backdrop.open{opacity:1;pointer-events:auto}
+.settings-drawer{position:fixed;z-index:61;top:0;right:0;width:min(470px,94vw);height:100dvh;padding:calc(16px + env(safe-area-inset-top)) 15px calc(18px + env(safe-area-inset-bottom));overflow:auto;background:linear-gradient(145deg,rgba(27,43,61,.97),rgba(7,14,23,.98));border-left:1px solid #ffffff28;border-radius:0 0 0 28px;box-shadow:-22px 0 60px #0009,inset 1px 1px 1px #ffffff16;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);transform:translateX(105%);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+.settings-drawer.open{transform:translateX(0)}
+.settings-head{display:flex;align-items:center;gap:12px;padding:6px 2px 17px;border-bottom:1px solid #ffffff18;margin-bottom:15px}
+.settings-head .avatar{width:53px;height:53px}
+.settings-head-info{flex:1;min-width:0}.settings-head-info strong{display:block;font-size:18px}.settings-head-info small{color:#91a4b8}
+.settings-close,.settings-back{width:40px;height:40px;border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(145deg,#263d55,#0b1725);box-shadow:4px 4px 9px #03070c,-2px -2px 7px #2b4055}
+.settings-caption{color:#76cfff;font-size:11px;letter-spacing:1px;margin:16px 5px 9px}
+.settings-menu{display:grid;gap:9px}
+.settings-menu button,.settings-row{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:13px;border:1px solid #ffffff16;border-radius:17px;background:linear-gradient(145deg,rgba(32,51,72,.92),rgba(12,22,34,.95));box-shadow:5px 5px 11px #03070c,-2px -2px 7px #26394d,inset 1px 1px 1px #ffffff0b}
+.settings-menu button .sicon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#244764,#102236);color:#9cddff;font-size:19px;border:1px solid #65b8e32b}
+.settings-menu button span:nth-child(2){flex:1}.settings-menu strong{display:block;font-size:14px}.settings-menu small{display:block;color:#91a4b8;font-size:11px;margin-top:3px}.settings-arrow{color:#7ebfe5;font-size:20px}
+.settings-detail{display:none}.settings-detail.active{display:block}.settings-detail-title{display:flex;align-items:center;gap:11px;margin:5px 0 16px}.settings-detail-title h3{font-size:18px;margin:0;flex:1}
+.settings-row{margin:9px 0;min-height:58px}.settings-row .row-copy{flex:1;min-width:0}.settings-row strong{display:block;font-size:13px}.settings-row small{display:block;color:#91a4b8;font-size:11px;margin-top:4px;line-height:1.5}
+.settings-row input[type=checkbox]{width:20px;height:20px;accent-color:#27a9ef}
+.settings-row select,.settings-select{max-width:48%;padding:9px 8px;border:1px solid #3a5269;border-radius:11px;color:#eaf6ff;background:#101d2b;outline:none;font:inherit;font-size:12px}
+.settings-pill{font-size:10px;color:#ffc979;border:1px solid #a879354d;background:#8e5c1d20;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.settings-hint{padding:12px 13px;margin:12px 0;border:1px solid #5b9dc533;border-radius:14px;background:#0d27401c;color:#a9c6dc;font-size:12px;line-height:1.8}
+.settings-action{width:100%;padding:13px;border:1px solid #3b9fda;border-radius:14px;background:linear-gradient(145deg,#168edb,#07549a);font-weight:800;margin-top:10px}
+body.settings-light{--bg:#eaf1f8;color:#172b3e;background:radial-gradient(ellipse at 10% 0%,#70c8f455,transparent 40%),#eaf1f8}
+body.settings-light .topbar,body.settings-light .glass-card,body.settings-light .person-card,body.settings-light .chat-card{background:linear-gradient(145deg,#f7fbff,#dce8f3);color:#172b3e;border-color:#9db4c8}
+body.settings-light .profile-info small,body.settings-light .person-info small{color:#536b80}
+@media(max-width:420px){.settings-drawer{width:96vw;padding-left:12px;padding-right:12px}.settings-row select{max-width:52%}}
+
 </style>
 </head>
-
 <body>
-
 <section id="authScreen" class="auth-wrap">
- <div class="auth-brand">
-  <div class="logo">T</div>
-  <h1>TSWAHAN</h1>
-  <p>تسواهن — تواصل بلا حدود</p>
- </div>
-
+ <div class="auth-brand"><div class="logo">T</div><h1>TSWAHAN</h1><p>تسواهن — تواصل بلا حدود</p></div>
  <div class="auth-tabs">
   <button id="loginTab" class="auth-tab active" onclick="showAuth('login')">تسجيل الدخول</button>
   <button id="signupTab" class="auth-tab" onclick="showAuth('signup')">إنشاء حساب</button>
  </div>
-
- <div id="nameField" class="field hidden">
-  <label>الاسم الظاهر</label>
-  <input id="displayName" type="text" placeholder="اكتب اسمك">
- </div>
-
- <div class="field">
-  <label>البريد الإلكتروني</label>
-  <input id="email" type="email" autocomplete="email" placeholder="example@email.com">
- </div>
-
- <div class="field">
-  <label>كلمة المرور</label>
-  <input id="password" type="password" autocomplete="current-password" placeholder="8 أحرف على الأقل">
- </div>
-
+ <div id="nameField" class="field hidden"><label>الاسم الظاهر</label><input id="displayName" type="text" placeholder="اكتب اسمك"></div>
+ <div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="example@email.com"></div>
+ <div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="8 أحرف على الأقل"></div>
  <button id="authButton" class="primary" onclick="submitAuth()">دخول إلى تسواهن</button>
- <div id="authStatus" class="status-msg"></div>
- <p class="note">تجربة تواصل بتصميم تقني ثلاثي الأبعاد</p>
+ <div id="authStatus" class="status-msg"></div><p class="note">تجربة تواصل بتصميم تقني ثلاثي الأبعاد</p>
 </section>
 
 <section id="appScreen" class="app hidden">
  <header class="topbar">
-  <div class="brand">
-   <div class="logo">T</div>
-   <div><strong>TSWAHAN</strong><small>تسواهن • عالمك المتصل</small></div>
-  </div>
-  <div class="top-actions">
-   <button class="icon-btn" onclick="openSearch()" title="بحث">⌕</button>
-   <button class="icon-btn" onclick="openProfile()" title="ملفي">◉</button>
-   <button class="icon-btn" onclick="loadConversations()" title="تحديث">↻</button>
-  </div>
+  <div class="brand"><div class="logo">T</div><div><strong>TSWAHAN</strong><small>تسواهن • عالمك المتصل</small></div></div>
+  <div class="top-actions"><button class="icon-btn" onclick="openSearch()" title="بحث">⌕</button><button class="icon-btn" onclick="openProfile()" title="ملفي">◉</button><button class="icon-btn" onclick="loadConversations()" title="تحديث">↻</button></div>
  </header>
-
  <div class="section-tabs">
   <button class="nav-tab active" data-tab="chats" onclick="showSection('chats')">الدردشات</button>
   <button class="nav-tab" data-tab="groups" onclick="showSection('groups')">المجموعات</button>
   <button class="nav-tab" data-tab="status" onclick="showSection('status')">الحالات</button>
   <button class="nav-tab" data-tab="calls" onclick="showSection('calls')">المكالمات</button>
  </div>
-
  <main>
   <section id="chatsSection" class="screen active">
-   <div class="glass-card my-profile">
-    <div class="avatar" id="myAvatar">T</div>
-    <div class="profile-info">
-     <strong id="myName">مستخدم تسواهن</strong>
-     <small id="myUsername">@user</small>
-    </div>
-    <button class="action-btn" onclick="openProfile()">ملفي</button>
-   </div>
-
+   <div class="glass-card my-profile"><div class="avatar" id="myAvatar">T</div><div class="profile-info"><strong id="myName">مستخدم تسواهن</strong><small id="myUsername">@user</small></div><button class="action-btn" onclick="openProfile()">ملفي</button></div>
    <div class="section-heading"><h2>الحالات</h2><span>STATUS</span></div>
-
-   <div class="status-strip">
-    <button class="status-person" onclick="showStatusInfo()">
-     <div class="add-status">＋</div><small>حالتي</small>
-    </button>
-    <div class="status-person">
-     <div class="status-ring"><div class="avatar">T</div></div>
-     <small>تسواهن</small>
-    </div>
-   </div>
-
-   <div class="section-heading">
-    <h2>أحدث المحادثات</h2>
-    <button class="action-btn" onclick="openDemoConversation()">معاينة المحادثة</button>
-   </div>
-
-   <div class="search-box">
-    <input id="quickSearch" class="search-input" placeholder="ابحث في محادثاتك..." oninput="filterChats()">
-    <button onclick="openSearch()">＋</button>
-   </div>
-
-   <div id="conversationList" class="chat-list">
-    <div class="empty">جارٍ تحميل محادثاتك...</div>
-   </div>
-   <div id="homeNotice" class="notice"></div>
+   <div class="status-strip"><button class="status-person" onclick="showStatusInfo()"><div class="add-status">＋</div><small>حالتي</small></button><div class="status-person"><div class="status-ring"><div class="avatar">T</div></div><small>تسواهن</small></div></div>
+   <div class="section-heading"><h2>أحدث المحادثات</h2><span>MESSAGES</span></div>
+   <div class="search-box"><input id="quickSearch" class="search-input" placeholder="ابحث في محادثاتك..." oninput="filterChats()"><button onclick="openSearch()">＋</button></div>
+   <div id="conversationList" class="chat-list"><div class="empty">جارٍ تحميل محادثاتك...</div></div><div id="homeNotice" class="notice"></div>
   </section>
-
-  <section id="groupsSection" class="screen">
-   <div class="section-heading"><h2>مجموعات تسواهن</h2><span>COMMUNITIES</span></div>
-   <div class="glass-card">
-    <div class="empty">◈<br>ستظهر مجموعاتك هنا<br><small>إنشاء المجموعات يحتاج إلى إعداد وظائف قاعدة البيانات.</small></div>
-   </div>
-  </section>
-
-  <section id="statusSection" class="screen">
-   <div class="section-heading"><h2>الحالات</h2><span>MY STATUS</span></div>
-   <button class="person-card" onclick="showStatusInfo()">
-    <div class="add-status">＋</div>
-    <div class="person-info"><strong>إضافة حالة</strong><small>شارك تحديثًا مع جهات اتصالك</small></div>
-   </button>
-   <div class="glass-card" style="margin-top:13px">
-    <div class="empty">لا توجد حالات منشورة بعد.<br><small>سيتم ربط الحالات بقاعدة البيانات لاحقًا.</small></div>
-   </div>
-  </section>
-
-  <section id="callsSection" class="screen">
-   <div class="section-heading"><h2>المكالمات</h2><span>CALLS</span></div>
-   <div class="glass-card">
-    <div class="empty">◉<br>مكالمات تسواهن<br><small>الاتصال الصوتي والمرئي لم يتم تفعيله بعد.</small></div>
-   </div>
-  </section>
-
-  <section id="settingsSection" class="screen">
-   <div class="section-heading"><h2>الإعدادات</h2><span>SETTINGS</span></div>
-   <div class="glass-card my-profile">
-    <div class="avatar" id="settingsAvatar">T</div>
-    <div class="profile-info"><strong id="settingsName">حسابي</strong><small>إدارة الحساب</small></div>
-    <button class="action-btn" onclick="openProfile()">عرض</button>
-   </div>
-   <button class="person-card" onclick="logout()">↗ تسجيل الخروج</button>
-  </section>
+  <section id="groupsSection" class="screen"><div class="section-heading"><h2>مجموعات تسواهن</h2><span>COMMUNITIES</span></div><div class="glass-card"><div class="empty">◈<br>ستظهر مجموعاتك هنا<br><small>إنشاء المجموعات يحتاج إلى إعداد وظائف قاعدة البيانات.</small></div></div></section>
+  <section id="statusSection" class="screen"><div class="section-heading"><h2>الحالات</h2><span>MY STATUS</span></div><button class="person-card" onclick="showStatusInfo()"><div class="add-status">＋</div><div class="person-info"><strong>إضافة حالة</strong><small>شارك تحديثًا مع جهات اتصالك</small></div></button><div class="glass-card" style="margin-top:13px"><div class="empty">لا توجد حالات منشورة بعد.<br><small>سيتم ربط الحالات بقاعدة البيانات لاحقًا.</small></div></div></section>
+  <section id="callsSection" class="screen"><div class="section-heading"><h2>المكالمات</h2><span>CALLS</span></div><div class="glass-card"><div class="empty">◉<br>مكالمات تسواهن<br><small>الاتصال الصوتي والمرئي لم يتم تفعيله بعد.</small></div></div></section>
+  <section id="settingsSection" class="screen"><div class="section-heading"><h2>الإعدادات</h2><span>SETTINGS</span></div><div class="glass-card my-profile"><div class="avatar" id="settingsAvatar">T</div><div class="profile-info"><strong id="settingsName">حسابي</strong><small>إدارة حسابك وتفضيلات تسواهن</small></div><button class="action-btn" onclick="openSettings()">فتح الإعدادات</button></div><button class="person-card" onclick="openSettings()"><div class="avatar">⚙</div><div class="person-info"><strong>مركز إعدادات تسواهن</strong><small>الحساب والخصوصية والأمان والمظهر والمزيد</small></div><span>‹</span></button></section>
  </main>
 </section>
 
@@ -515,643 +113,278 @@ input:focus{
  <button class="bottom-item" data-bottom="settings" onclick="showSection('settings')"><b>⚙</b>الإعدادات</button>
 </nav>
 
-<!-- نافذة المحادثة -->
-<div id="chatScreen" class="chat-screen hidden">
- <div class="chat-window">
-  <header class="chat-header">
-   <button onclick="closeChat()">‹</button>
-   <div class="avatar small" id="chatAvatar">T</div>
-   <div class="chat-header-info">
-    <strong id="chatTitle">محادثة تسواهن</strong>
-    <small id="chatSubtitle">محادثة نصية</small>
-   </div>
-   <button onclick="loadMessages()">↻</button>
-  </header>
+<div id="chatScreen" class="chat-screen hidden"><div class="chat-window">
+ <header class="chat-header"><button onclick="closeChat()">‹</button><div class="avatar small" id="chatAvatar">T</div><div class="chat-header-info"><strong id="chatTitle">محادثة تسواهن</strong><small id="chatSubtitle">محادثة نصية</small></div><button onclick="loadMessages()">↻</button></header>
+ <div id="messages" class="messages"><div class="empty">مرحباً بك في تسواهن ✦</div></div>
+ <div class="send-row"><input id="messageInput" class="message-input" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter')sendMessage()" disabled><button id="sendButton" class="send-btn" onclick="sendMessage()" disabled>➤</button></div><div id="chatStatus" class="chat-status"></div>
+</div></div>
 
-  <div id="messages" class="messages">
-   <div class="empty">مرحباً بك في تسواهن ✦</div>
-  </div>
+<div id="searchOverlay" class="overlay hidden"><div class="overlay-card">
+ <div class="overlay-title"><h3>البحث عن أشخاص</h3><button class="close-btn" onclick="closeOverlay('searchOverlay')">✕</button></div>
+ <input id="searchInput" class="search-input" placeholder="اسم المستخدم أو الاسم الظاهر..." onkeydown="if(event.key==='Enter')searchUsers()">
+ <button class="primary" style="margin-top:10px" onclick="searchUsers()">بحث</button><div id="searchStatus" class="notice"></div><div id="searchResults" class="person-list"></div>
+</div></div>
+<div id="profileOverlay" class="overlay hidden"><div class="overlay-card">
+ <div class="overlay-title"><h3>ملفي الشخصي</h3><button class="close-btn" onclick="closeOverlay('profileOverlay')">✕</button></div>
+ <div class="glass-card my-profile"><div class="avatar" id="profileAvatar">T</div><div class="profile-info"><strong id="profileName">مستخدم تسواهن</strong><small id="profileUsername">@user</small></div></div>
+ <p class="note">ملفك الشخصي متصل بحساب تسواهن.</p><button class="primary" onclick="logout()">تسجيل الخروج</button>
+</div></div>
 
-  <!-- شريط الكتابة الجديد -->
-  <div class="send-row">
-   <button class="media-btn" type="button" onclick="openAttachments()" title="المرفقات" aria-label="المرفقات">📎</button>
-   <button class="media-btn camera-btn" type="button" onclick="openCamera()" title="الكاميرا" aria-label="الكاميرا">📷</button>
-   <input id="messageInput" class="message-input" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter')sendMessage()" disabled>
-   <button id="sendButton" class="send-btn" onclick="sendMessage()" disabled>➤</button>
-  </div>
 
-  <input id="attachmentInput" class="hidden" type="file"
-   accept="image/*,video/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt"
-   onchange="handleSelectedFile(event)">
-
-  <input id="cameraInput" class="hidden" type="file"
-   accept="image/*" capture="environment"
-   onchange="handleSelectedFile(event)">
-
-  <div id="chatStatus" class="chat-status"></div>
+<div id="settingsBackdrop" class="settings-backdrop" onclick="closeSettings()"></div>
+<aside id="settingsDrawer" class="settings-drawer" aria-label="إعدادات تسواهن">
+ <div class="settings-head">
+  <div class="avatar" id="drawerAvatar">T</div>
+  <div class="settings-head-info"><strong id="drawerName">إعدادات تسواهن</strong><small id="drawerUsername">إدارة تجربتك</small></div>
+  <button class="settings-close" onclick="closeSettings()" aria-label="إغلاق">✕</button>
  </div>
-</div>
-
-<!-- نافذة البحث -->
-<div id="searchOverlay" class="overlay hidden">
- <div class="overlay-card">
-  <div class="overlay-title">
-   <h3>البحث عن أشخاص</h3>
-   <button class="close-btn" onclick="closeOverlay('searchOverlay')">✕</button>
+ <div id="settingsHome">
+  <div class="settings-caption">PERSONAL CONTROL CENTER</div>
+  <div class="settings-menu">
+   <button onclick="showSettingsPage('account')"><span class="sicon">♙</span><span><strong>الحساب</strong><small>الملف الشخصي وكلمة المرور</small></span><b class="settings-arrow">‹</b></button>
+   <button onclick="showSettingsPage('privacy')"><span class="sicon">◉</span><span><strong>الخصوصية</strong><small>آخر ظهور ومؤشرات القراءة</small></span><b class="settings-arrow">‹</b></button>
+   <button onclick="showSettingsPage('security')"><span class="sicon">◇</span><span><strong>الأمان والدردشات السرية</strong><small>حماية الحساب والأجهزة</small></span><b class="settings-arrow">‹</b></button>
+   <button onclick="showSettingsPage('notifications')"><span class="sicon">♢</span><span><strong>الإشعارات</strong><small>الصوت والتنبيهات والمعاينة</small></span><b class="settings-arrow">‹</b></button>
+   <button onclick="showSettingsPage('appearance')"><span class="sicon">◐</span><span><strong>المظهر</strong><small>الثيم وحجم الخط وتأثيرات الواجهة</small></span><b class="settings-arrow">‹</b></button>
+   <button onclick="showSettingsPage('storage')"><span class="sicon">▤</span><span><strong>التخزين والبيانات</strong><small>التنزيل وإدارة البيانات</small></span><b class="settings-arrow">‹</b></button>
+   <button onclick="showSettingsPage('language')"><span class="sicon">文</span><span><strong>اللغة</strong><small>لغة واجهة التطبيق</small></span><b class="settings-arrow">‹</b></button>
+   <button onclick="showSettingsPage('help')"><span class="sicon">?</span><span><strong>المساعدة والدعم</strong><small>معلومات التطبيق والإصدار</small></span><b class="settings-arrow">‹</b></button>
   </div>
-  <input id="searchInput" class="search-input" placeholder="اسم المستخدم أو الاسم الظاهر..." onkeydown="if(event.key==='Enter')searchUsers()">
-  <button class="primary" style="margin-top:10px" onclick="searchUsers()">بحث</button>
-  <div id="searchStatus" class="notice"></div>
-  <div id="searchResults" class="person-list"></div>
+  <button class="settings-action" onclick="logout()">تسجيل الخروج</button>
  </div>
-</div>
 
-<!-- الملف الشخصي -->
-<div id="profileOverlay" class="overlay hidden">
- <div class="overlay-card">
-  <div class="overlay-title">
-   <h3>ملفي الشخصي</h3>
-   <button class="close-btn" onclick="closeOverlay('profileOverlay')">✕</button>
-  </div>
-  <div class="glass-card my-profile">
-   <div class="avatar" id="profileAvatar">T</div>
-   <div class="profile-info">
-    <strong id="profileName">مستخدم تسواهن</strong>
-    <small id="profileUsername">@user</small>
-   </div>
-  </div>
-  <p class="note">ملفك الشخصي متصل بحساب تسواهن.</p>
-  <button class="primary" onclick="logout()">تسجيل الخروج</button>
+ <div id="settingsPage-account" class="settings-detail">
+  <div class="settings-detail-title"><button class="settings-back" onclick="settingsHome()">‹</button><h3>الحساب</h3></div>
+  <div class="settings-row"><div class="row-copy"><strong>الملف الشخصي</strong><small>عرض بيانات حسابك الحالية</small></div><button class="action-btn" onclick="closeSettings();openProfile()">عرض</button></div>
+  <div class="settings-row"><div class="row-copy"><strong>تغيير كلمة المرور</strong><small>تحديث كلمة مرور حسابك عبر Supabase</small></div><button class="action-btn" onclick="changeAccountPassword()">تغيير</button></div>
+  <div class="settings-row"><div class="row-copy"><strong>تغيير رقم الهاتف</strong><small>غير متاح؛ الحساب الحالي مسجل بالبريد الإلكتروني.</small></div><span class="settings-pill">غير مفعّل</span></div>
+  <div class="settings-row"><div class="row-copy"><strong>حذف الحساب نهائيًا</strong><small>يتطلب إجراءً آمنًا من الخادم لحماية الحساب.</small></div><span class="settings-pill">قيد التجهيز</span></div>
  </div>
-</div>
+
+ <div id="settingsPage-privacy" class="settings-detail">
+  <div class="settings-detail-title"><button class="settings-back" onclick="settingsHome()">‹</button><h3>الخصوصية</h3></div>
+  <div class="settings-hint">هذه اختيارات محفوظة على هذا الجهاز كتفضيلات واجهة فقط. لن تغيّر ما يراه الآخرون حتى يتم ربطها بخدمات الخصوصية في الخادم.</div>
+  <label class="settings-row"><span class="row-copy"><strong>آخر ظهور</strong><small>تفضيل العرض</small></span><select data-pref="lastSeen"><option>الجميع</option><option>جهات اتصالي</option><option>جهات اتصالي باستثناء</option><option>لا أحد</option><option>تخصيص</option></select></label>
+  <label class="settings-row"><span class="row-copy"><strong>حالة الاتصال</strong><small>إظهار متصل الآن أو إخفاؤه</small></span><select data-pref="online"><option>إظهار متصل الآن</option><option>إخفاء</option><option>آخر ظهور فقط</option><option>تخصيص</option></select></label>
+  <label class="settings-row"><span class="row-copy"><strong>علامات القراءة</strong><small>تفضيل إظهار مؤشرات القراءة</small></span><input type="checkbox" data-pref="readReceipts" checked></label>
+  <label class="settings-row"><span class="row-copy"><strong>صورة الملف الشخصي</strong><small>من يمكنه رؤية الصورة</small></span><select data-pref="photoVisibility"><option>الجميع</option><option>جهات اتصالي</option><option>لا أحد</option></select></label>
+  <label class="settings-row"><span class="row-copy"><strong>من يضيفني للمجموعات</strong><small>تفضيل الدعوات</small></span><select data-pref="groupInvites"><option>الجميع</option><option>جهات اتصالي</option><option>جهات اتصالي باستثناء</option><option>الدعوات فقط</option></select></label>
+ </div>
+
+ <div id="settingsPage-security" class="settings-detail">
+  <div class="settings-detail-title"><button class="settings-back" onclick="settingsHome()">‹</button><h3>الأمان والدردشات السرية</h3></div>
+  <div class="settings-hint">الأمان المتقدم يحتاج ربطًا برمجيًا وخدمات خادم قبل تفعيله فعليًا.</div>
+  <div class="settings-row"><div class="row-copy"><strong>التشفير من طرف إلى طرف</strong><small>غير مطبّق حاليًا على رسائل التطبيق.</small></div><span class="settings-pill">قيد التجهيز</span></div>
+  <div class="settings-row"><div class="row-copy"><strong>الرسائل المؤقتة</strong><small>حذف تلقائي بعد مدة محددة</small></div><span class="settings-pill">قيد التجهيز</span></div>
+  <div class="settings-row"><div class="row-copy"><strong>قفل التطبيق بالبصمة أو الرمز</strong><small>يتطلب تنفيذ حماية محلية موثوقة.</small></div><span class="settings-pill">قيد التجهيز</span></div>
+  <div class="settings-row"><div class="row-copy"><strong>تنبيه الدخول من جهاز جديد</strong><small>يتطلب إعداد إشعارات أمنية من الخادم.</small></div><span class="settings-pill">قيد التجهيز</span></div>
+  <div class="settings-row"><div class="row-copy"><strong>إدارة الأجهزة والجلسات</strong><small>تتطلب ربط إدارة الجلسات الآمن.</small></div><span class="settings-pill">قيد التجهيز</span></div>
+ </div>
+
+ <div id="settingsPage-notifications" class="settings-detail">
+  <div class="settings-detail-title"><button class="settings-back" onclick="settingsHome()">‹</button><h3>الإشعارات</h3></div>
+  <label class="settings-row"><span class="row-copy"><strong>إشعارات الرسائل</strong><small>تفضيل التنبيهات</small></span><input type="checkbox" data-pref="messageNotifications" checked></label>
+  <label class="settings-row"><span class="row-copy"><strong>صوت الإشعارات</strong><small>تفعيل الصوت داخل الواجهة</small></span><input type="checkbox" data-pref="notificationSound" checked></label>
+  <label class="settings-row"><span class="row-copy"><strong>إشعارات المجموعات</strong><small>تفضيل تنبيهات المجموعات</small></span><input type="checkbox" data-pref="groupNotifications" checked></label>
+  <label class="settings-row"><span class="row-copy"><strong>معاينة محتوى الرسالة</strong><small>إظهار النص في التنبيهات مستقبلًا</small></span><input type="checkbox" data-pref="messagePreview" checked></label>
+  <label class="settings-row"><span class="row-copy"><strong>الاهتزاز</strong><small>تفضيل الاهتزاز على الأجهزة الداعمة</small></span><input type="checkbox" data-pref="vibration"></label>
+ </div>
+
+ <div id="settingsPage-appearance" class="settings-detail">
+  <div class="settings-detail-title"><button class="settings-back" onclick="settingsHome()">‹</button><h3>المظهر</h3></div>
+  <label class="settings-row"><span class="row-copy"><strong>نمط التطبيق</strong><small>يُطبّق محليًا على هذا الجهاز</small></span><select data-pref="theme" id="settingsTheme"><option value="dark">داكن</option><option value="light">فاتح</option></select></label>
+  <label class="settings-row"><span class="row-copy"><strong>حجم الخط</strong><small>حجم النص داخل التطبيق</small></span><select data-pref="fontSize"><option value="normal">عادي</option><option value="large">كبير</option></select></label>  <label class="settings-row"><span class="row-copy"><strong>تأثير الزجاج و3D</strong><small>حفظ تفضيل التأثيرات</small></span><select data-pref="glassEffects"><option value="on">تشغيل</option><option value="reduced">تخفيف</option><option value="off">إيقاف</option></select></label>
+  <div class="settings-hint">لون التطبيق وخلفيات المحادثات وشكل الفقاعات ستضاف عند تجهيز خيارات التخصيص التفصيلية.</div>
+ </div>
+
+ <div id="settingsPage-storage" class="settings-detail">
+  <div class="settings-detail-title"><button class="settings-back" onclick="settingsHome()">‹</button><h3>التخزين والبيانات</h3></div>
+  <div class="settings-row"><div class="row-copy"><strong>التخزين المستخدم</strong><small id="settingsStorageValue">يتم حساب المساحة المتاحة محليًا</small></div><button class="action-btn" onclick="showStorageUsage()">تحديث</button></div>
+  <label class="settings-row"><span class="row-copy"><strong>التنزيل التلقائي عبر Wi-Fi</strong></span><input type="checkbox" data-pref="autoWifi" checked></label>
+  <label class="settings-row"><span class="row-copy"><strong>التنزيل التلقائي عبر بيانات الهاتف</strong></span><input type="checkbox" data-pref="autoMobile"></label>
+  <label class="settings-row"><span class="row-copy"><strong>جودة إرسال الوسائط</strong></span><select data-pref="mediaQuality"><option>قياسية</option><option>عالية</option></select></label>
+  <button class="settings-action" onclick="clearLocalSettings()">مسح تفضيلات هذا الجهاز</button>
+  <div class="settings-hint">لا يحذف هذا الزر رسائلك أو حسابك؛ يمسح فقط تفضيلات الإعدادات المحلية.</div>
+ </div>
+
+ <div id="settingsPage-language" class="settings-detail">
+  <div class="settings-detail-title"><button class="settings-back" onclick="settingsHome()">‹</button><h3>اللغة</h3></div>
+  <label class="settings-row"><span class="row-copy"><strong>لغة التطبيق</strong><small>العربية هي اللغة الحالية؛ الإنجليزية تحتاج ترجمة الواجهة كاملة.</small></span><select data-pref="language"><option value="ar">العربية</option><option value="en" disabled>English — قريبًا</option></select></label>
+ </div>
+
+ <div id="settingsPage-help" class="settings-detail">
+  <div class="settings-detail-title"><button class="settings-back" onclick="settingsHome()">‹</button><h3>المساعدة والدعم</h3></div>
+  <div class="settings-row"><div class="row-copy"><strong>مركز المساعدة</strong><small>سيتم توفير مركز مساعدة داخل التطبيق لاحقًا.</small></div><span class="settings-pill">قريبًا</span></div>
+  <div class="settings-row"><div class="row-copy"><strong>الإبلاغ عن مشكلة</strong><small>قناة البلاغات لم تُربط بعد.</small></div><span class="settings-pill">قريبًا</span></div>
+  <div class="settings-row"><div class="row-copy"><strong>إصدار التطبيق</strong><small>TSWAHAN · الإصدار التجريبي 0.2</small></div><span class="settings-pill">BETA</span></div>
+ </div>
+</aside>
 
 <script>
 const SUPABASE_URL="https://utveihgnzxjkbbyulcco.supabase.co";
 const SUPABASE_KEY="sb_publishable_51FXdvtDDq2Bfm_SeTe4tA_De48OiMd";
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let currentUser=null;
-let currentConversation=null;
-let authMode="login";
-let allConversations=[];
-let demoConversation=false;
-let demoMessages=[];
-
+let currentUser=null,currentConversation=null,authMode="login",allConversations=[];
 const el=id=>document.getElementById(id);
 const setText=(id,value)=>el(id).textContent=value||"";
-
-function showAuth(mode){
- authMode=mode;
- el("loginTab").classList.toggle("active",mode==="login");
- el("signupTab").classList.toggle("active",mode==="signup");
- el("nameField").classList.toggle("hidden",mode!=="signup");
- setText("authButton",mode==="login"?"دخول إلى تسواهن":"إنشاء حساب جديد");
- setText("authStatus","");
-}
-
-function showSection(name){
- document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
- el(name+"Section").classList.add("active");
- document.querySelectorAll(".nav-tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));
- document.querySelectorAll(".bottom-item").forEach(x=>x.classList.toggle("active",x.dataset.bottom===name));
-}
-
-function openSearch(){
- el("searchOverlay").classList.remove("hidden");
- el("searchInput").focus();
-}
-
+function showAuth(mode){authMode=mode;el("loginTab").classList.toggle("active",mode==="login");el("signupTab").classList.toggle("active",mode==="signup");el("nameField").classList.toggle("hidden",mode!=="signup");setText("authButton",mode==="login"?"دخول إلى تسواهن":"إنشاء حساب جديد");setText("authStatus","")}
+function showSection(name){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));el(name+"Section").classList.add("active");document.querySelectorAll(".nav-tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));document.querySelectorAll(".bottom-item").forEach(x=>x.classList.toggle("active",x.dataset.bottom===name))}
+function openSearch(){el("searchOverlay").classList.remove("hidden");el("searchInput").focus()}
 function openProfile(){el("profileOverlay").classList.remove("hidden")}
 function closeOverlay(id){el(id).classList.add("hidden")}
 
-function showStatusInfo(){
- alert("نشر الحالات قيد التجهيز وسيتم ربطه بقاعدة البيانات لاحقاً.");
+const SETTINGS_KEY="tswahan_settings_v1";
+function readSettings(){try{return JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}")}catch(e){return {}}}
+function saveSettings(){const values={};document.querySelectorAll("[data-pref]").forEach(node=>{values[node.dataset.pref]=node.type==="checkbox"?node.checked:node.value});try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(values))}catch(e){}}
+function applySettings(){
+ const values=readSettings();
+ document.querySelectorAll("[data-pref]").forEach(node=>{const key=node.dataset.pref;if(Object.prototype.hasOwnProperty.call(values,key)){if(node.type==="checkbox")node.checked=!!values[key];else node.value=values[key]}});
+ document.body.classList.toggle("settings-light",values.theme==="light");
+ document.documentElement.style.fontSize=values.fontSize==="large"?"18px":"16px";
+}
+function openSettings(){
+ const userName=el("settingsName")?.textContent||"إعدادات تسواهن";
+ setText("drawerName",userName);setText("drawerUsername",el("myUsername")?.textContent||"إدارة حسابك");
+ setText("drawerAvatar",el("settingsAvatar")?.textContent||"T");
+ el("settingsBackdrop").classList.add("open");el("settingsDrawer").classList.add("open");
+ settingsHome();applySettings();
+}
+function closeSettings(){el("settingsBackdrop").classList.remove("open");el("settingsDrawer").classList.remove("open")}
+function settingsHome(){el("settingsHome").style.display="block";document.querySelectorAll(".settings-detail").forEach(x=>x.classList.remove("active"))}
+function showSettingsPage(page){el("settingsHome").style.display="none";document.querySelectorAll(".settings-detail").forEach(x=>x.classList.toggle("active",x.id==="settingsPage-"+page))}
+document.addEventListener("change",e=>{if(e.target.matches("[data-pref]")){saveSettings();applySettings()}});
+async function changeAccountPassword(){
+ const password=prompt("اكتب كلمة المرور الجديدة (8 أحرف على الأقل):");
+ if(password===null)return;
+ if(password.length<8){alert("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");return}
+ try{const {error}=await client.auth.updateUser({password});if(error)throw error;alert("تم إرسال/تنفيذ طلب تحديث كلمة المرور بنجاح.");}
+ catch(error){alert("تعذر تحديث كلمة المرور: "+error.message)}
+}
+async function showStorageUsage(){
+ try{const estimate=await navigator.storage?.estimate?.();const used=estimate?.usage||0;const quota=estimate?.quota||0;setText("settingsStorageValue",`المستخدم: ${(used/1048576).toFixed(1)} MB من ${(quota/1048576).toFixed(0)} MB تقريبًا`)}
+ catch(e){setText("settingsStorageValue","المتصفح لا يتيح قراءة مساحة التخزين حاليًا")}
+}
+function clearLocalSettings(){
+ if(!confirm("هل تريد مسح تفضيلات الإعدادات المحفوظة على هذا الجهاز فقط؟"))return;
+ localStorage.removeItem(SETTINGS_KEY);applySettings();
+ document.querySelectorAll("[data-pref]").forEach(node=>{if(node.type==="checkbox")node.checked=node.defaultChecked;else node.value=node.querySelector("option")?.value||node.value});
+ saveSettings();alert("تمت إعادة تفضيلات الإعدادات المحلية إلى الوضع الافتراضي.")
 }
 
-function sound(){
- try{
-  const C=window.AudioContext||window.webkitAudioContext;
-  if(!C)return;
-  const c=new C(),o=c.createOscillator(),g=c.createGain();
-  o.connect(g);g.connect(c.destination);o.type="sine";
-  o.frequency.setValueAtTime(620,c.currentTime);
-  o.frequency.exponentialRampToValueAtTime(880,c.currentTime+.07);
-  g.gain.setValueAtTime(.025,c.currentTime);
-  g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.09);
-  o.start();o.stop(c.currentTime+.09);o.onended=()=>c.close();
- }catch(e){}
-}
-
-document.addEventListener("click",e=>{
- if(e.target.closest("button"))sound();
-});
-
-async function saveProfile(user){
- const displayName=user.user_metadata?.display_name||user.email?.split("@")[0]||"مستخدم تسواهن";
- const username="user_"+user.id.replace(/-/g,"").slice(0,12);
- const {error}=await client.from("profiles").upsert({
-  id:user.id,
-  username,
-  display_name:displayName,
-  status:"متاح"
- },{onConflict:"id"});
- if(error)throw error;
-}
-
+function showStatusInfo(){alert("نشر الحالات قيد التجهيز وسيتم ربطه بقاعدة البيانات لاحقاً.")}
+function sound(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type="sine";o.frequency.setValueAtTime(620,c.currentTime);o.frequency.exponentialRampToValueAtTime(880,c.currentTime+.07);g.gain.setValueAtTime(.025,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.09);o.start();o.stop(c.currentTime+.09);o.onended=()=>c.close()}catch(e){}}
+document.addEventListener("click",e=>{if(e.target.closest("button"))sound()});
+async function saveProfile(user){const displayName=user.user_metadata?.display_name||user.email?.split("@")[0]||"مستخدم تسواهن";const username="user_"+user.id.replace(/-/g,"").slice(0,12);const {error}=await client.from("profiles").upsert({id:user.id,username,display_name:displayName,status:"متاح"},{onConflict:"id"});if(error)throw error}
 async function submitAuth(){
- const email=el("email").value.trim();
- const password=el("password").value;
- const displayName=el("displayName").value.trim();
- const status=el("authStatus");
- const button=el("authButton");
-
- if(!email||!password){
-  status.textContent="أدخل البريد الإلكتروني وكلمة المرور";
-  return;
- }
- if(authMode==="signup"&&!displayName){
-  status.textContent="اكتب الاسم الذي سيظهر للآخرين";
-  return;
- }
- if(authMode==="signup"&&password.length<8){
-  status.textContent="كلمة المرور يجب أن تكون 8 أحرف على الأقل";
-  return;
- }
-
- button.disabled=true;
- status.textContent="جارٍ تنفيذ الطلب...";
-
+ const email=el("email").value.trim(),password=el("password").value,displayName=el("displayName").value.trim(),status=el("authStatus"),button=el("authButton");
+ if(!email||!password){status.textContent="أدخل البريد الإلكتروني وكلمة المرور";return}
+ if(authMode==="signup"&&!displayName){status.textContent="اكتب الاسم الذي سيظهر للآخرين";return}
+ if(authMode==="signup"&&password.length<8){status.textContent="كلمة المرور يجب أن تكون 8 أحرف على الأقل";return}
+ button.disabled=true;status.textContent="جارٍ تنفيذ الطلب...";
  try{
   let result;
-  if(authMode==="signup"){
-   result=await client.auth.signUp({
-    email,
-    password,
-    options:{data:{display_name:displayName}}
-   });
-  }else{
-   result=await client.auth.signInWithPassword({email,password});
-  }
-
+  if(authMode==="signup")result=await client.auth.signUp({email,password,options:{data:{display_name:displayName}}});
+  else result=await client.auth.signInWithPassword({email,password});
   if(result.error)throw result.error;
-
-  if(result.data.session){
-   await finishLogin(result.data.user);
-  }else{
-   status.textContent="تم إنشاء الطلب. إذا طُلب تأكيد البريد، أكمل التأكيد ثم سجّل الدخول.";
-  }
- }catch(error){
-  status.textContent="تعذر إكمال العملية: "+error.message;
- }finally{
-  button.disabled=false;
- }
+  if(result.data.session)await finishLogin(result.data.user);
+  else status.textContent="تم إنشاء الطلب. إذا طُلب تأكيد البريد، أكمل التأكيد ثم سجّل الدخول.";
+ }catch(error){status.textContent="تعذر إكمال العملية: "+error.message}
+ finally{button.disabled=false}
 }
-
 async function finishLogin(user){
  currentUser=user;
-
- try{
-  await saveProfile(user);
- }catch(error){
-  setText("authStatus","تعذر حفظ الملف الشخصي: "+error.message);
-  return;
- }
-
- el("authScreen").classList.add("hidden");
- el("appScreen").classList.remove("hidden");
- el("bottomNav").classList.remove("hidden");
-
- const {data:profile}=await client.from("profiles")
-  .select("username,display_name")
-  .eq("id",user.id)
-  .maybeSingle();
-
- const name=profile?.display_name||"مستخدم تسواهن";
- const username="@"+(profile?.username||"user");
- const initial=name.slice(0,1);
-
+ try{await saveProfile(user)}catch(error){setText("authStatus","تعذر حفظ الملف الشخصي: "+error.message);return}
+ el("authScreen").classList.add("hidden");el("appScreen").classList.remove("hidden");el("bottomNav").classList.remove("hidden");
+ const {data:profile}=await client.from("profiles").select("username,display_name").eq("id",user.id).maybeSingle();
+ const name=profile?.display_name||"مستخدم تسواهن",username="@"+(profile?.username||"user"),initial=name.slice(0,1);
  ["myName","settingsName","profileName"].forEach(id=>setText(id,name));
  ["myUsername","profileUsername"].forEach(id=>setText(id,username));
  ["myAvatar","settingsAvatar","profileAvatar"].forEach(id=>setText(id,initial));
-
  await loadConversations();
 }
-
-async function logout(){
- await client.auth.signOut();
- currentUser=null;
- currentConversation=null;
-
- el("appScreen").classList.add("hidden");
- el("bottomNav").classList.add("hidden");
- el("authScreen").classList.remove("hidden");
-
- el("password").value="";
- closeChat();
- closeOverlay("profileOverlay");
-}
-
+async function logout(){await client.auth.signOut();currentUser=null;currentConversation=null;el("appScreen").classList.add("hidden");el("bottomNav").classList.add("hidden");el("authScreen").classList.remove("hidden");el("password").value="";closeChat();closeOverlay("profileOverlay")}
 async function searchUsers(){
- const query=el("searchInput").value.trim();
- const results=el("searchResults");
-
- setText("searchStatus","");
- results.innerHTML="";
-
- if(query.length<2){
-  setText("searchStatus","اكتب حرفين على الأقل للبحث");
-  return;
- }
-
+ const query=el("searchInput").value.trim(),results=el("searchResults");setText("searchStatus","");results.innerHTML="";
+ if(query.length<2){setText("searchStatus","اكتب حرفين على الأقل للبحث");return}
  setText("searchStatus","جارٍ البحث...");
-
- const {data,error}=await client.from("profiles")
-  .select("id,username,display_name,status")
-  .or("username.ilike.%"+query+"%,display_name.ilike.%"+query+"%")
-  .neq("id",currentUser.id)
-  .limit(20);
-
- if(error){
-  setText("searchStatus","تعذر البحث: "+error.message);
-  return;
- }
-
- if(!data?.length){
-  setText("searchStatus","لم يتم العثور على مستخدمين مطابقين");
-  return;
- }
-
+ const {data,error}=await client.from("profiles").select("id,username,display_name,status").or("username.ilike.%"+query+"%,display_name.ilike.%"+query+"%").neq("id",currentUser.id).limit(20);
+ if(error){setText("searchStatus","تعذر البحث: "+error.message);return}
+ if(!data?.length){setText("searchStatus","لم يتم العثور على مستخدمين مطابقين");return}
  setText("searchStatus","نتائج البحث: "+data.length);
-
  data.forEach(user=>{
-  const item=document.createElement("div");
-  item.className="person-card";
-
-  const avatar=document.createElement("div");
-  avatar.className="avatar";
-  avatar.textContent=(user.display_name||"T").slice(0,1);
-
-  const info=document.createElement("div");
-  info.className="person-info";
-
-  const name=document.createElement("strong");
-  name.textContent=user.display_name||"مستخدم";
-
-  const small=document.createElement("small");
-  small.textContent="@"+user.username;
-
-  info.append(name,small);
-
-  const start=document.createElement("button");
-  start.className="action-btn";
-  start.textContent="مراسلة";
-  start.onclick=()=>startDirectChat(user.id,user.display_name||user.username);
-
-  item.append(avatar,info,start);
-  results.append(item);
- });
+  const item=document.createElement("div");item.className="person-card";
+  const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=(user.display_name||"T").slice(0,1);
+  const info=document.createElement("div");info.className="person-info";
+  const name=document.createElement("strong");name.textContent=user.display_name||"مستخدم";
+  const small=document.createElement("small");small.textContent="@"+user.username;info.append(name,small);
+  const start=document.createElement("button");start.className="action-btn";start.textContent="مراسلة";start.onclick=()=>startDirectChat(user.id,user.display_name||user.username);
+  item.append(avatar,info,start);results.append(item);
+ })
 }
-
 async function startDirectChat(otherUserId,name){
  setText("searchStatus","جارٍ إنشاء المحادثة...");
-
- const {data,error}=await client.rpc(
-  "create_direct_conversation",
-  {other_user_id:otherUserId}
- );
-
- if(error){
-  setText("searchStatus","تعذر إنشاء المحادثة: "+error.message);
-  return;
- }
-
- closeOverlay("searchOverlay");
- await loadConversations();
- await openConversation(data,name);
+ const {data,error}=await client.rpc("create_direct_conversation",{other_user_id:otherUserId});
+ if(error){setText("searchStatus","تعذر إنشاء المحادثة: "+error.message);return}
+ closeOverlay("searchOverlay");await loadConversations();await openConversation(data,name);
 }
-
 async function loadConversations(){
  if(!currentUser)return;
-
- const list=el("conversationList");
- list.innerHTML='<div class="empty">جارٍ تحميل المحادثات...</div>';
-
- const {data:members,error:memberError}=await client
-  .from("conversation_members")
-  .select("conversation_id,role")
-  .eq("user_id",currentUser.id);
-
- if(memberError){
-  list.textContent="تعذر تحميل العضويات: "+memberError.message;
-  return;
- }
-
- if(!members?.length){
-  allConversations=[];
-  list.innerHTML='<div class="empty">لا توجد محادثات بعد.<br>اضغط ＋ للبحث عن شخص وبدء محادثة.</div>';
-  return;
- }
-
+ const list=el("conversationList");list.innerHTML='<div class="empty">جارٍ تحميل المحادثات...</div>';
+ const {data:members,error:memberError}=await client.from("conversation_members").select("conversation_id,role").eq("user_id",currentUser.id);
+ if(memberError){list.textContent="تعذر تحميل العضويات: "+memberError.message;return}
+ if(!members?.length){allConversations=[];list.innerHTML='<div class="empty">لا توجد محادثات بعد.<br>اضغط ＋ للبحث عن شخص وبدء محادثة.</div>';return}
  const ids=members.map(x=>x.conversation_id);
-
- const {data:conversations,error}=await client
-  .from("conversations")
-  .select("id,type,title,created_at")
-  .in("id",ids)
-  .order("created_at",{ascending:false});
-
- if(error){
-  list.textContent="تعذر تحميل المحادثات: "+error.message;
-  return;
- }
-
- allConversations=conversations||[];
- renderConversations(allConversations);
+ const {data:conversations,error}=await client.from("conversations").select("id,type,title,created_at").in("id",ids).order("created_at",{ascending:false});
+ if(error){list.textContent="تعذر تحميل المحادثات: "+error.message;return}
+ allConversations=conversations||[];renderConversations(allConversations);
 }
-
 function renderConversations(items){
- const list=el("conversationList");
- list.innerHTML="";
-
- if(!items.length){
-  list.innerHTML='<div class="empty">لا توجد محادثات مطابقة.</div>';
-  return;
- }
-
+ const list=el("conversationList");list.innerHTML="";
+ if(!items.length){list.innerHTML='<div class="empty">لا توجد محادثات مطابقة.</div>';return}
  items.forEach(conversation=>{
-  const button=document.createElement("button");
-  button.className="chat-card";
-
-  const avatar=document.createElement("div");
-  avatar.className="avatar";
-  avatar.textContent=conversation.type==="group"?"G":"T";
-
-  const info=document.createElement("div");
-  info.className="person-info";
-
-  const title=document.createElement("strong");
-  title.textContent=conversation.title||(conversation.type==="group"?"مجموعة":"محادثة مباشرة");
-
-  const preview=document.createElement("small");
-  preview.className="preview";
-  preview.textContent=conversation.type==="group"?"مجموعة تسواهن":"اضغط لفتح المحادثة";
-
-  info.append(title,preview);
-
-  const meta=document.createElement("div");
-  meta.className="chat-meta";
-  meta.textContent=conversation.type==="group"?"مجموعة":"";
-
-  button.append(avatar,info,meta);
-  button.onclick=()=>openConversation(conversation.id,title.textContent);
-  list.append(button);
- });
+  const button=document.createElement("button");button.className="chat-card";
+  const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=conversation.type==="group"?"G":"T";
+  const info=document.createElement("div");info.className="person-info";
+  const title=document.createElement("strong");title.textContent=conversation.title||(conversation.type==="group"?"مجموعة":"محادثة مباشرة");
+  const preview=document.createElement("small");preview.className="preview";preview.textContent=conversation.type==="group"?"مجموعة تسواهن":"اضغط لفتح المحادثة";
+  info.append(title,preview);const meta=document.createElement("div");meta.className="chat-meta";meta.textContent=conversation.type==="group"?"مجموعة":"";
+  button.append(avatar,info,meta);button.onclick=()=>openConversation(conversation.id,title.textContent);list.append(button);
+ })
 }
-
-function filterChats(){
- const q=el("quickSearch").value.trim().toLowerCase();
- renderConversations(allConversations.filter(c=>(c.title||"محادثة").toLowerCase().includes(q)));
-}
-
-/* معاينة محادثة محلية */
-function openDemoConversation(){
- if(!currentUser)return;
-
- demoConversation=true;
- currentConversation=null;
-
- setText("chatTitle","محادثة تجريبية");
- setText("chatSubtitle","معاينة التصميم — الرسائل لا تُحفظ");
- setText("chatAvatar","T");
-
- demoMessages=[
-  {
-   sender_id:"demo-other",
-   body:"مرحباً بك في تسواهن ✦",
-   created_at:new Date(Date.now()-120000).toISOString()
-  },
-  {
-   sender_id:currentUser.id,
-   body:"هذه معاينة لفقاعات المحادثة ثلاثية الأبعاد.",
-   created_at:new Date(Date.now()-60000).toISOString()
-  },
-  {
-   sender_id:"demo-other",
-   body:"يمكنك تجربة الكتابة والإرسال هنا. كل شيء تجريبي فقط.",
-   created_at:new Date().toISOString()
-  }
- ];
-
- el("messageInput").disabled=false;
- el("sendButton").disabled=false;
-
- /* إخفاء القائمة السفلية عند فتح المحادثة */
- el("bottomNav").classList.add("hidden");
- el("chatScreen").classList.remove("hidden");
-
- renderDemoMessages();
- setText("chatStatus","معاينة محلية — لن تُرسل رسائل حقيقية");
-}
-
-function renderDemoMessages(){
- const box=el("messages");
- box.innerHTML="";
- demoMessages.forEach(addMessageBubble);
- box.scrollTop=box.scrollHeight;
-}
-
+function filterChats(){const q=el("quickSearch").value.trim().toLowerCase();renderConversations(allConversations.filter(c=>(c.title||"محادثة").toLowerCase().includes(q)))}
 async function openConversation(id,name){
- demoConversation=false;
- currentConversation=id;
-
- setText("chatTitle",name||"محادثة تسواهن");
- setText("chatSubtitle","محادثة نصية");
- setText("chatAvatar",(name||"T").slice(0,1));
-
- el("messageInput").disabled=false;
- el("sendButton").disabled=false;
-
- el("bottomNav").classList.add("hidden");
- el("chatScreen").classList.remove("hidden");
-
- await loadMessages();
+ currentConversation=id;setText("chatTitle",name||"محادثة تسواهن");setText("chatSubtitle","محادثة نصية");setText("chatAvatar",(name||"T").slice(0,1));
+ el("messageInput").disabled=false;el("sendButton").disabled=false;el("chatScreen").classList.remove("hidden");await loadMessages();
 }
-
-/* إغلاق المحادثة وإعادة القائمة */
-function closeChat(){
- el("chatScreen").classList.add("hidden");
-
- if(currentUser){
-  el("bottomNav").classList.remove("hidden");
- }
-}
-
-/* اختيار المرفقات */
-function openAttachments(){
- if(!currentUser)return;
- el("attachmentInput").click();
-}
-
-/* فتح كاميرا الهاتف */
-function openCamera(){
- if(!currentUser)return;
- el("cameraInput").click();
-}
-
-/* التعامل مع الملف المختار */
-function handleSelectedFile(event){
- const file=event.target.files&&event.target.files[0];
- if(!file)return;
-
- const maxSize=20*1024*1024;
-
- if(file.size>maxSize){
-  setText("chatStatus","حجم الملف يتجاوز 20 ميجابايت.");
-  event.target.value="";
-  return;
- }
-
- setText(
-  "chatStatus",
-  "تم اختيار: "+file.name+" — رفع وإرسال الملفات غير مفعّل بعد."
- );
-
- event.target.value="";
-}
-
+function closeChat(){el("chatScreen").classList.add("hidden")}
 async function loadMessages(){
- if(demoConversation){
-  renderDemoMessages();
-  setText("chatStatus","معاينة محلية — لن تُرسل رسائل حقيقية");
-  return;
- }
-
  if(!currentConversation)return;
-
- const box=el("messages");
- setText("chatStatus","جارٍ تحميل الرسائل...");
-
- const {data,error}=await client.from("messages")
-  .select("id,sender_id,body,created_at")
-  .eq("conversation_id",currentConversation)
-  .order("created_at",{ascending:true})
-  .limit(100);
-
- if(error){
-  setText("chatStatus","تعذر تحميل الرسائل: "+error.message);
-  return;
- }
-
+ const box=el("messages");setText("chatStatus","جارٍ تحميل الرسائل...");
+ const {data,error}=await client.from("messages").select("id,sender_id,body,created_at").eq("conversation_id",currentConversation).order("created_at",{ascending:true}).limit(100);
+ if(error){setText("chatStatus","تعذر تحميل الرسائل: "+error.message);return}
  box.innerHTML="";
-
- if(!data?.length){
-  box.innerHTML='<div class="empty">هذه بداية المحادثة ✦<br>أرسل أول رسالة</div>';
- }else{
-  data.forEach(addMessageBubble);
- }
-
- box.scrollTop=box.scrollHeight;
- setText("chatStatus","");
+ if(!data?.length)box.innerHTML='<div class="empty">هذه بداية المحادثة ✦<br>أرسل أول رسالة</div>';
+ else data.forEach(addMessageBubble);
+ box.scrollTop=box.scrollHeight;setText("chatStatus","");
 }
-
 function addMessageBubble(message){
- const box=el("messages");
- const bubble=document.createElement("div");
-
- bubble.className="bubble "+(
-  message.sender_id===currentUser.id?"mine":"theirs"
- );
-
- const body=document.createElement("div");
- body.textContent=message.body;
-
- const time=document.createElement("time");
- time.textContent=new Date(message.created_at).toLocaleTimeString(
-  "ar",
-  {hour:"2-digit",minute:"2-digit"}
- );
-
- bubble.append(body,time);
- box.append(bubble);
+ const box=el("messages"),bubble=document.createElement("div");bubble.className="bubble "+(message.sender_id===currentUser.id?"mine":"theirs");
+ const body=document.createElement("div");body.textContent=message.body;
+ const time=document.createElement("time");time.textContent=new Date(message.created_at).toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"});
+ bubble.append(body,time);box.append(bubble);
 }
-
 async function sendMessage(){
- if(demoConversation){
-  const input=el("messageInput");
-  const body=input.value.trim();
-
-  if(!body)return;
-
-  if(body.length>10000){
-   setText("chatStatus","الرسالة أطول من الحد المسموح");
-   return;
-  }
-
-  demoMessages.push({
-   sender_id:currentUser.id,
-   body,
-   created_at:new Date().toISOString()
-  });
-
-  input.value="";
-  renderDemoMessages();
-  setText("chatStatus","أُضيفت الرسالة للمعاينة فقط ولم تُرسل");
-  return;
- }
-
  if(!currentConversation||!currentUser)return;
-
- const input=el("messageInput");
- const body=input.value.trim();
-
- if(!body)return;
-
- if(body.length>10000){
-  setText("chatStatus","الرسالة أطول من الحد المسموح");
-  return;
- }
-
+ const input=el("messageInput"),body=input.value.trim();if(!body)return;
+ if(body.length>10000){setText("chatStatus","الرسالة أطول من الحد المسموح");return}
  el("sendButton").disabled=true;
-
- const {data,error}=await client.from("messages")
-  .insert({
-   conversation_id:currentConversation,
-   sender_id:currentUser.id,
-   body
-  })
-  .select("id,sender_id,body,created_at")
-  .single();
-
+ const {data,error}=await client.from("messages").insert({conversation_id:currentConversation,sender_id:currentUser.id,body}).select("id,sender_id,body,created_at").single();
  el("sendButton").disabled=false;
-
- if(error){
-  setText("chatStatus","تعذر إرسال الرسالة: "+error.message);
-  return;
- }
-
- input.value="";
-
- const empty=el("messages").querySelector(".empty");
- if(empty)empty.remove();
-
- addMessageBubble(data);
- el("messages").scrollTop=el("messages").scrollHeight;
- setText("chatStatus","");
+ if(error){setText("chatStatus","تعذر إرسال الرسالة: "+error.message);return}
+ input.value="";const empty=el("messages").querySelector(".empty");if(empty)empty.remove();addMessageBubble(data);el("messages").scrollTop=el("messages").scrollHeight;setText("chatStatus","");
 }
-
-async function init(){
- const {data,error}=await client.auth.getSession();
-
- if(error){
-  setText("authStatus",error.message);
-  return;
- }
-
- if(data.session){
-  await finishLogin(data.session.user);
- }
-}
-
+async function init(){const {data,error}=await client.auth.getSession();if(error){setText("authStatus",error.message);return}if(data.session)await finishLogin(data.session.user)}
+applySettings();
 init();
 </script>
 </body>
