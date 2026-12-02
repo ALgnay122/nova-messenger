@@ -3,97 +3,71 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TSWAHAN | تسواهن</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080b12;color:#f2f5fa;
- font-family:'Tajawal',sans-serif;min-height:100vh;
- display:flex;justify-content:center;align-items:center;padding:20px;
-}
-.container{width:100%;max-width:440px}
-.logo{text-align:center;margin-bottom:28px}
-.logo-icon{
- width:75px;height:75px;margin:auto;border-radius:23px;
- display:flex;align-items:center;justify-content:center;
- background:linear-gradient(145deg,#1d2c43,#080d18);
- border:1px solid #526985;box-shadow:0 0 28px #087bff35;
- color:#55b5ff;font-size:35px;font-weight:800;
-}
-h1{font-size:30px;margin:14px 0 4px;letter-spacing:2px}
+body{margin:0;background:#080b12;color:#f2f5fa;font-family:Tajawal,sans-serif;min-height:100vh;padding:22px 15px}
+.container{max-width:470px;margin:auto}
+.logo{text-align:center;margin:15px 0 27px}
+.logo-icon{width:75px;height:75px;margin:auto;border-radius:23px;display:grid;place-items:center;background:linear-gradient(145deg,#1d2c43,#080d18);border:1px solid #526985;box-shadow:0 0 28px #087bff35;color:#55b5ff;font-size:35px;font-weight:800}
+h1{font-size:30px;margin:13px 0 4px;letter-spacing:2px}
 .subtitle{color:#8998ad;font-size:14px}
-.panel{
- background:linear-gradient(145deg,#121a27,#0b101a);
- border:1px solid #26364b;border-radius:22px;padding:25px;
- box-shadow:0 18px 55px #0008;
-}
-.tabs{display:flex;gap:10px;margin-bottom:22px}
-.tab{
- flex:1;padding:12px;border-radius:12px;border:1px solid #29394e;
- background:#111a27;color:#9eacc0;font-family:inherit;font-size:15px;
-}
+.panel{background:linear-gradient(145deg,#121a27,#0b101a);border:1px solid #26364b;border-radius:21px;padding:21px;margin-bottom:15px;box-shadow:0 18px 45px #0007}
+.tabs{display:flex;gap:9px;margin-bottom:20px}
+.tab{flex:1;padding:12px;border-radius:12px;border:1px solid #29394e;background:#111a27;color:#9eacc0;font-family:inherit;font-size:15px}
 .tab.active{background:#142d49;border-color:#168cff;color:#70c2ff}
-label{display:block;color:#b9c7d9;margin:15px 0 7px;font-size:14px}
-input{
- width:100%;padding:14px;border-radius:12px;
- border:1px solid #29394e;background:#080e18;
- color:white;font-family:inherit;font-size:15px;outline:none;
-}
+label{display:block;color:#b9c7d9;margin:14px 0 7px;font-size:14px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #29394e;background:#080e18;color:white;font-family:inherit;font-size:15px;outline:none;min-width:0}
 input:focus{border-color:#168cff;box-shadow:0 0 0 3px #168cff20}
-.main-btn{
- width:100%;margin-top:22px;padding:15px;border:0;border-radius:13px;
- background:linear-gradient(100deg,#0879db,#24a9ff);
- color:white;font-family:inherit;font-size:16px;font-weight:700;
- box-shadow:0 7px 22px #087bff35;
-}
-.main-btn:disabled{opacity:.5}
-.message{margin-top:15px;text-align:center;font-size:14px;line-height:1.8;color:#8fcaff;overflow-wrap:anywhere}
+button{cursor:pointer}
+.main-btn{width:100%;margin-top:20px;padding:14px;border:0;border-radius:13px;background:linear-gradient(100deg,#0879db,#24a9ff);color:white;font-family:inherit;font-size:16px;font-weight:700}
+button:disabled{opacity:.5;cursor:wait}
+.message{margin-top:13px;text-align:center;font-size:14px;line-height:1.8;color:#8fcaff;overflow-wrap:anywhere}
 .error{color:#ff8585}
 .hidden{display:none!important}
 .profile{text-align:center}
-.avatar{
- width:78px;height:78px;border-radius:50%;margin:10px auto;
- display:flex;align-items:center;justify-content:center;
- background:#142d49;border:2px solid #168cff;color:#76c5ff;font-size:30px;
-}
-.profile h2{margin:12px 0 4px}
+.avatar{width:76px;height:76px;border-radius:50%;margin:8px auto;display:grid;place-items:center;background:#142d49;border:2px solid #168cff;color:#76c5ff;font-size:30px}
 .status{color:#6fceaa;font-size:14px}
-.logout{
- margin-top:24px;padding:12px 22px;border-radius:12px;
- border:1px solid #526985;background:#111a27;color:#e8f2ff;font-family:inherit;
-}
+.username{display:inline-block;margin-top:12px;padding:7px 13px;border:1px solid #29496b;border-radius:20px;color:#82caff;direction:ltr;font-size:13px}
+.section-title{font-size:18px;margin:0 0 6px;color:#eaf4ff}
+.section-desc{font-size:13px;color:#8191a8;margin:0 0 14px}
+.search-row{display:flex;gap:8px}
+.search-btn{padding:0 17px;border:0;border-radius:12px;background:linear-gradient(100deg,#0879db,#24a9ff);color:white;font-family:inherit;font-weight:700}
+.result-card{display:flex;align-items:center;gap:12px;padding:13px;margin-top:10px;border:1px solid #263d58;background:#0b1421;border-radius:15px}
+.result-avatar{width:45px;height:45px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;background:#173452;color:#80caff;font-size:20px;font-weight:700}
+.result-info{min-width:0;flex:1}
+.result-name{font-weight:700;color:#edf6ff}
+.result-username{font-size:12px;color:#80bfff;direction:ltr;text-align:right}
+.result-status{font-size:12px;color:#8c9bb0;margin-top:3px}
+.logout{width:100%;margin-top:15px;padding:13px;border-radius:12px;border:1px solid #526985;background:#111a27;color:#e8f2ff;font-family:inherit}
 .note{color:#68788e;text-align:center;font-size:12px;margin-top:20px}
 </style>
 </head>
 <body>
 <div class="container">
- <div class="logo">
+ <header class="logo">
   <div class="logo-icon">T</div>
   <h1>TSWAHAN</h1>
   <div class="subtitle">تسواهن — تواصل بلا حدود</div>
- </div>
+ </header>
 
  <section class="panel" id="authPanel">
   <div class="tabs">
    <button class="tab active" id="loginTab" type="button">تسجيل الدخول</button>
    <button class="tab" id="signupTab" type="button">إنشاء حساب</button>
   </div>
-
   <form id="authForm">
    <div id="nameField" class="hidden">
     <label for="displayName">الاسم الظاهر</label>
-    <input id="displayName" type="text" placeholder="اكتب اسمك" autocomplete="name">
+    <input id="displayName" type="text" placeholder="اكتب اسمك">
    </div>
-
    <label for="email">البريد الإلكتروني</label>
    <input id="email" type="email" placeholder="example@email.com" required autocomplete="email">
-
    <label for="password">كلمة المرور</label>
-   <input id="password" type="password" placeholder="8 أحرف على الأقل" required minlength="8" autocomplete="current-password">
-
+   <input id="password" type="password" placeholder="8 أحرف على الأقل" required minlength="8">
    <button class="main-btn" id="submitBtn" type="submit">دخول إلى تسواهن</button>
   </form>
   <div id="message" class="message"></div>
@@ -103,189 +77,174 @@ input:focus{border-color:#168cff;box-shadow:0 0 0 3px #168cff20}
   <div class="avatar">T</div>
   <h2 id="welcomeName">مرحبًا بك</h2>
   <div class="status">● حسابك متصل</div>
-  <p class="subtitle" id="profileEmail"></p>
+  <div class="username" id="myUsername"></div>
   <div id="profileMessage" class="message"></div>
-  <button class="logout" id="logoutBtn" type="button">تسجيل الخروج</button>
  </section>
 
+ <section class="panel hidden" id="searchPanel">
+  <h3 class="section-title">البحث عن المستخدمين</h3>
+  <p class="section-desc">اكتب اسم المستخدم للعثور على الحساب.</p>
+  <form id="searchForm" class="search-row">
+   <input id="searchInput" type="text" placeholder="اكتب اسم المستخدم" autocomplete="off">
+   <button class="search-btn" id="searchBtn" type="submit">بحث</button>
+  </form>
+  <div id="searchMessage" class="message"></div>
+  <div id="searchResults"></div>
+ </section>
+
+ <button class="logout hidden" id="logoutBtn" type="button">تسجيل الخروج</button>
  <div class="note">TSWAHAN © 2026 — منصة تسواهن</div>
 </div>
 
 <script>
-const SUPABASE_URL = "https://utveihgnzxjkbbyulcco.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_51FXdvtDDq2Bfm_SeTe4tA_De48OiMd";
+const SUPABASE_URL="https://utveihgnzxjkbbyulcco.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_51FXdvtDDq2Bfm_SeTe4tA_De48OiMd";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
-const client = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_PUBLISHABLE_KEY
-);
+const $=id=>document.getElementById(id);
+let mode="login";
+let currentUser=null;
 
-const authForm = document.getElementById("authForm");
-const loginTab = document.getElementById("loginTab");
-const signupTab = document.getElementById("signupTab");
-const nameField = document.getElementById("nameField");
-const submitBtn = document.getElementById("submitBtn");
-const message = document.getElementById("message");
-const authPanel = document.getElementById("authPanel");
-const profilePanel = document.getElementById("profilePanel");
-const profileMessage = document.getElementById("profileMessage");
-
-let mode = "login";
-
-function showMessage(text,error=false){
- message.textContent = text;
- message.className = error ? "message error" : "message";
+function msg(element,text,error=false){
+ element.textContent=text;
+ element.className=error?"message error":"message";
 }
-
-function setMode(newMode){
- mode = newMode;
- loginTab.classList.toggle("active",mode==="login");
- signupTab.classList.toggle("active",mode==="signup");
- nameField.classList.toggle("hidden",mode!=="signup");
- submitBtn.textContent = mode==="login" ? "دخول إلى تسواهن" : "إنشاء حساب جديد";
- document.getElementById("password").autocomplete =
-  mode==="login" ? "current-password" : "new-password";
- showMessage("");
+function setMode(value){
+ mode=value;
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("signupTab").classList.toggle("active",mode==="signup");
+ $("nameField").classList.toggle("hidden",mode!=="signup");
+ $("submitBtn").textContent=mode==="login"?"دخول إلى تسواهن":"إنشاء حساب جديد";
+ msg($("message"),"");
 }
-
-loginTab.addEventListener("click",()=>setMode("login"));
-signupTab.addEventListener("click",()=>setMode("signup"));
+$("loginTab").onclick=()=>setMode("login");
+$("signupTab").onclick=()=>setMode("signup");
 
 async function saveProfile(user){
- const displayName =
-  user.user_metadata?.display_name ||
-  user.email?.split("@")[0] ||
-  "مستخدم تسواهن";
-
- const username = "user_" + user.id.replaceAll("-","").slice(0,12);
-
- const {data,error} = await client
-  .from("profiles")
-  .upsert({
-   id:user.id,
-   username:username,
-   display_name:displayName,
-   status:"متاح"
-  },{onConflict:"id"})
-  .select("id,username,display_name,status")
-  .single();
-
+ const displayName=user.user_metadata?.display_name||user.email?.split("@")[0]||"مستخدم تسواهن";
+ const username="user_"+user.id.replaceAll("-","").slice(0,12);
+ const {data,error}=await client.from("profiles").upsert({
+  id:user.id,username,display_name:displayName,status:"متاح"
+ },{onConflict:"id"}).select("id,username,display_name,status").single();
  if(error) throw error;
  return data;
 }
 
-function showProfile(user){
- authPanel.classList.add("hidden");
- profilePanel.classList.remove("hidden");
-
- const name =
-  user.user_metadata?.display_name ||
-  user.email?.split("@")[0] ||
-  "مستخدم تسواهن";
-
- document.getElementById("welcomeName").textContent = "مرحبًا، " + name;
- document.getElementById("profileEmail").textContent = user.email || "";
-}
-
-function showAuth(){
- profilePanel.classList.add("hidden");
- authPanel.classList.remove("hidden");
-}
-
 async function completeLogin(user){
- showProfile(user);
- profileMessage.textContent = "جارٍ حفظ الملف الشخصي...";
- profileMessage.className = "message";
-
+ currentUser=user;
+ $("authPanel").classList.add("hidden");
+ $("profilePanel").classList.remove("hidden");
+ $("searchPanel").classList.remove("hidden");
+ $("logoutBtn").classList.remove("hidden");
+ $("welcomeName").textContent="مرحبًا، "+(user.user_metadata?.display_name||user.email?.split("@")[0]||"مستخدم تسواهن");
+ $("profileEmail")?.remove();
+ msg($("profileMessage"),"جارٍ تحميل ملفك الشخصي...");
  try{
-  await saveProfile(user);
-  profileMessage.textContent = "تم حفظ الملف الشخصي بنجاح.";
-  profileMessage.className = "message";
+  const profile=await saveProfile(user);
+  $("myUsername").textContent="@"+profile.username;
+  msg($("profileMessage"),"تم حفظ الملف الشخصي بنجاح.");
  }catch(error){
-  profileMessage.textContent =
-   "تعذر حفظ الملف الشخصي: " + (error.message || "خطأ غير معروف");
-  profileMessage.className = "message error";
-  console.error("Profile save error:",error);
+  msg($("profileMessage"),"تعذر حفظ الملف الشخصي: "+error.message,true);
  }
 }
 
-authForm.addEventListener("submit",async(event)=>{
- event.preventDefault();
-
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
- const displayName = document.getElementById("displayName").value.trim();
-
- submitBtn.disabled = true;
- showMessage("جارٍ تنفيذ طلبك...");
-
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const displayName=$("displayName").value.trim();
+ $("submitBtn").disabled=true;
+ msg($("message"),"جارٍ تنفيذ طلبك...");
  try{
   if(mode==="signup"){
-   if(!displayName){
-    showMessage("اكتب الاسم الظاهر أولًا.",true);
-    return;
-   }
-
-   const {data,error} = await client.auth.signUp({
-    email,
-    password,
-    options:{data:{display_name:displayName}}
+   if(!displayName) throw new Error("اكتب الاسم الظاهر أولًا.");
+   const {data,error}=await client.auth.signUp({
+    email,password,options:{data:{display_name:displayName}}
    });
-
    if(error) throw error;
-
-   if(data.session && data.user){
-    await completeLogin(data.user);
-   }else{
-    showMessage("تم إنشاء الحساب. يمكنك الآن تسجيل الدخول.");
+   if(data.session&&data.user) await completeLogin(data.user);
+   else{
+    msg($("message"),"تم إنشاء الحساب. يمكنك الآن تسجيل الدخول.");
     setMode("login");
    }
-
   }else{
-   const {data,error} = await client.auth.signInWithPassword({
-    email,password
-   });
-
+   const {data,error}=await client.auth.signInWithPassword({email,password});
    if(error) throw error;
    await completeLogin(data.user);
   }
-
- }catch(error){
-  showMessage(error.message || "حدث خطأ. حاول مرة أخرى.",true);
-  console.error("Authentication error:",error);
- }finally{
-  submitBtn.disabled = false;
- }
+ }catch(error){msg($("message"),error.message||"حدث خطأ.",true);}
+ finally{$("submitBtn").disabled=false;}
 });
 
-document.getElementById("logoutBtn").addEventListener("click",async()=>{
- const {error} = await client.auth.signOut();
-
- if(error){
-  profileMessage.textContent = error.message;
-  profileMessage.className = "message error";
+$("searchForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const query=$("searchInput").value.trim().replace(/^@/,"");
+ const results=$("searchResults");
+ results.replaceChildren();
+ if(!query){
+  msg($("searchMessage"),"اكتب اسم المستخدم أولًا.",true);
   return;
  }
+ $("searchBtn").disabled=true;
+ msg($("searchMessage"),"جارٍ البحث...");
+ try{
+  const {data,error}=await client.from("profiles")
+   .select("id,username,display_name,status")
+   .ilike("username","%"+query+"%")
+   .neq("id",currentUser.id)
+   .limit(20);
+  if(error) throw error;
+  if(!data.length){
+   msg($("searchMessage"),"لم نعثر على مستخدم بهذا الاسم.");
+  }else{
+   msg($("searchMessage"),"نتائج البحث: "+data.length);
+   data.forEach(person=>{
+    const card=document.createElement("div");
+    card.className="result-card";
+    const avatar=document.createElement("div");
+    avatar.className="result-avatar";
+    avatar.textContent=(person.display_name||"؟").slice(0,1);
+    const info=document.createElement("div");
+    info.className="result-info";
+    const name=document.createElement("div");
+    name.className="result-name";
+    name.textContent=person.display_name||"مستخدم تسواهن";
+    const username=document.createElement("div");
+    username.className="result-username";
+    username.textContent="@"+person.username;
+    const status=document.createElement("div");
+    status.className="result-status";
+    status.textContent=person.status||"";
+    info.append(name,username,status);
+    card.append(avatar,info);
+    results.append(card);
+   });
+  }
+ }catch(error){
+  msg($("searchMessage"),"تعذر البحث: "+error.message,true);
+ }finally{$("searchBtn").disabled=false;}
+});
 
- authForm.reset();
- profileMessage.textContent = "";
+$("logoutBtn").addEventListener("click",async()=>{
+ const {error}=await client.auth.signOut();
+ if(error){msg($("profileMessage"),error.message,true);return;}
+ currentUser=null;
+ $("authPanel").classList.remove("hidden");
+ $("profilePanel").classList.add("hidden");
+ $("searchPanel").classList.add("hidden");
+ $("logoutBtn").classList.add("hidden");
+ $("authForm").reset();
+ $("searchForm").reset();
+ $("searchResults").replaceChildren();
+ msg($("message"),"");
  setMode("login");
- showAuth();
 });
 
 async function checkSession(){
- try{
-  const {data,error} = await client.auth.getSession();
-  if(error) throw error;
-
-  if(data.session?.user){
-   await completeLogin(data.session.user);
-  }
- }catch(error){
-  console.error("Session error:",error);
- }
+ const {data,error}=await client.auth.getSession();
+ if(error){console.error(error);return;}
+ if(data.session?.user) await completeLogin(data.session.user);
 }
-
 checkSession();
 </script>
 </body>
