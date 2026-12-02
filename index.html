@@ -4,76 +4,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d18">
-<title>تسواهن | TSWAHAN</title>
+<meta name="theme-color" content="#090b10">
+<title>TSWAHAN | تسواهن</title>
+
 <style>
+:root{
+ --bg:#090b10;
+ --panel:#11151d;
+ --panel2:#171d27;
+ --silver:#dce7f2;
+ --muted:#8996a8;
+ --blue:#36baff;
+ --blue2:#087bce;
+ --line:rgba(160,190,220,.13);
+}
 *{box-sizing:border-box}
 body{
- margin:0;background:#090d18;color:#f4f6fc;
+ margin:0;
+ min-height:100vh;
+ color:#f3f7fc;
+ background:
+ radial-gradient(ellipse at 50% -15%,#17334a 0%,transparent 48%),
+ linear-gradient(145deg,#090b10,#0d1119 60%,#080a0e);
  font-family:Arial,Tahoma,sans-serif;
- min-height:100vh
 }
+button,input{font:inherit}
+button{cursor:pointer}
 header{
- padding:25px 20px;
- background:linear-gradient(135deg,#121d32,#101426);
- border-bottom:1px solid #26334b
+ padding:24px 20px 20px;
+ background:linear-gradient(145deg,rgba(30,42,57,.9),rgba(10,14,21,.95));
+ border-bottom:1px solid var(--line);
+ box-shadow:0 12px 35px #0008;
 }
-.logo{font-size:30px;font-weight:bold;color:#75d9ff}
-.subtitle{color:#9baac1;font-size:13px;margin-top:8px}
-.container{padding:22px;max-width:650px;margin:auto}
+.header-inner{
+ max-width:700px;margin:auto;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-icon{
+ width:53px;height:53px;border-radius:17px;
+ display:grid;place-items:center;
+ background:linear-gradient(145deg,#42566b,#101722 65%,#080b10);
+ border:1px solid #60758a;
+ box-shadow:inset 2px 2px 5px #ffffff35,
+ inset -4px -5px 9px #000,
+ 0 5px 17px #000b,0 0 18px #1c9ee344;
+ color:#8edaff;font-size:27px;
+ text-shadow:0 0 12px #36baff;
+}
+.logo{
+ font-size:27px;font-weight:900;letter-spacing:.5px;
+ background:linear-gradient(120deg,#fff,#a8bacb,#55c7ff);
+ -webkit-background-clip:text;color:transparent;
+}
+.subtitle{font-size:11px;color:#8b9bad;margin-top:5px}
+.header-actions{display:flex;gap:9px}
+.mini-btn{
+ width:42px;height:42px;border-radius:14px;
+ color:#bdeaff;background:linear-gradient(145deg,#202c3b,#0b1018);
+ border:1px solid #34465a;
+ box-shadow:inset 1px 1px 3px #ffffff20,
+ 0 5px 12px #0009;
+ font-size:18px;
+ transition:.2s;
+}
+.mini-btn:active,.feature:active,.main-btn:active{
+ transform:scale(.94);
+ box-shadow:inset 3px 3px 8px #000b,0 0 15px #35baff55;
+}
+.container{max-width:700px;margin:auto;padding:23px 19px 35px}
 .top{
  display:flex;justify-content:space-between;
- align-items:center;margin-bottom:22px
+ align-items:center;margin-bottom:20px;
 }
-h2{font-size:20px;margin:0}
+h2{font-size:21px;margin:0;color:#e8f2fc}
 .lang{
- background:#1a2940;color:#8edcff;
- border:1px solid #304663;border-radius:10px;
- padding:9px 13px
+ border:1px solid #344b60;border-radius:12px;
+ background:linear-gradient(145deg,#26384a,#101722);
+ color:#9bdcff;padding:10px 15px;
+ box-shadow:inset 1px 1px 3px #ffffff20,0 5px 12px #0008;
 }
+.search-wrap{position:relative}
 .search{
- width:100%;padding:15px;border-radius:14px;
- border:1px solid #26334b;background:#111a2b;
- color:white;font-size:15px;outline:none
+ width:100%;padding:16px 17px;
+ border-radius:16px;border:1px solid #293747;
+ background:linear-gradient(145deg,#171e29,#0c1119);
+ color:white;outline:none;font-size:14px;
+ box-shadow:inset 3px 3px 8px #0008,0 5px 15px #0005;
 }
-.section{margin:28px 0 13px;color:#83c8ed;font-size:14px}
+.search:focus{border-color:#299fdb;box-shadow:0 0 15px #159ee533}
+.section{
+ margin:27px 2px 14px;color:#7dcfff;
+ font-size:13px;font-weight:bold;letter-spacing:.3px;
+}
 .contact{
- display:flex;align-items:center;gap:13px;
- padding:16px 10px;border-bottom:1px solid #1c2940
+ display:flex;align-items:center;gap:14px;
+ padding:16px;border-radius:19px;
+ background:linear-gradient(145deg,#1a2431,#10151e);
+ border:1px solid #344355;
+ box-shadow:inset 1px 1px 3px #ffffff15,
+ 0 9px 22px #0008;
 }
 .avatar{
- width:49px;height:49px;border-radius:16px;
- background:linear-gradient(135deg,#176b91,#673ab7);
- display:grid;place-items:center;font-size:21px
+ width:53px;height:53px;border-radius:17px;
+ display:grid;place-items:center;font-size:23px;
+ color:#d8f4ff;
+ background:linear-gradient(145deg,#46738e,#14283a 55%,#080e17);
+ border:1px solid #5c8ca7;
+ box-shadow:inset 2px 2px 4px #ffffff45,
+ inset -4px -5px 8px #000,
+ 0 0 15px #249bce33;
 }
-.info{flex:1}
-.name{font-weight:bold}
-.status{font-size:12px;color:#8c9bb0;margin-top:7px}
-.time{font-size:11px;color:#71839e}
+.info{flex:1;min-width:0}
+.name{font-size:14px;font-weight:bold;color:#eaf4ff}
+.status{font-size:12px;color:#8293a7;margin-top:7px}
+.time{font-size:11px;color:#6cbce5}
 .features{
- display:grid;grid-template-columns:1fr 1fr;gap:12px
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
 }
 .feature{
- background:#111a2b;border:1px solid #26334b;
- border-radius:16px;padding:18px 12px;
- color:#c7d6e9;font-size:14px
+ position:relative;overflow:hidden;
+ min-height:125px;padding:17px 13px;
+ text-align:center;border-radius:20px;
+ color:#dbe9f6;
+ background:linear-gradient(145deg,#202b39 0%,#121923 48%,#0b1018 100%);
+ border:1px solid #34485b;
+ box-shadow:inset 1px 1px 3px #ffffff24,
+ inset -2px -3px 6px #0008,
+ 0 9px 19px #0009;
+ transition:transform .22s,border-color .22s,box-shadow .22s;
 }
-.feature span{display:block;font-size:25px;margin-bottom:10px}
-footer{text-align:center;color:#65758d;font-size:12px;padding:30px}
+.feature:before{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(circle at 50% 0%,#45bfff20,transparent 65%);
+ pointer-events:none;
+}
+.feature:hover{
+ transform:translateY(-3px);
+ border-color:#3b9dce;
+ box-shadow:0 0 19px #168fd933,0 10px 20px #0009;
+}
+.icon3d{
+ width:53px;height:53px;margin:0 auto 11px;
+ display:grid;place-items:center;
+ border-radius:17px;font-size:25px;
+ color:#bceaff;
+ background:linear-gradient(145deg,#43566a,#192431 60%,#0b1018);
+ border:1px solid #526c82;
+ box-shadow:inset 2px 2px 4px #ffffff45,
+ inset -4px -5px 7px #000,
+ 0 5px 10px #000a,0 0 13px #1b9bd633;
+ text-shadow:0 0 12px #53c7ff;
+}
+.feature b{font-size:13px;position:relative}
+.feature small{
+ display:block;margin-top:7px;
+ color:#8295a9;font-size:10px;position:relative;
+}
+.bottom-note{
+ margin-top:28px;padding:15px;
+ text-align:center;border:1px solid var(--line);
+ border-radius:16px;color:#8191a5;
+ font-size:11px;line-height:1.8;
+ background:#11172299;
+}
+footer{text-align:center;color:#65758a;font-size:11px;padding:22px}
+.toast{
+ position:fixed;bottom:25px;left:50%;
+ transform:translate(-50%,20px);
+ opacity:0;pointer-events:none;
+ padding:13px 19px;border-radius:14px;
+ color:#eaf8ff;background:#172635;
+ border:1px solid #3989b6;
+ box-shadow:0 8px 25px #000b,0 0 18px #159de533;
+ font-size:13px;transition:.25s;z-index:10;
+ max-width:90%;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:370px){
+ .container{padding:18px 13px}
+ .features{gap:10px}
+ .feature{padding:14px 8px}
+}
 </style>
 </head>
+
 <body>
 <header>
- <div class="logo">تسواهن</div>
- <div class="subtitle">تواصل بلا حدود | Connect without limits</div>
+ <div class="header-inner">
+  <div class="brand">
+   <div class="brand-icon">✦</div>
+   <div>
+    <div class="logo">تسواهن</div>
+    <div class="subtitle">CONNECT WITHOUT LIMITS</div>
+   </div>
+  </div>
+  <div class="header-actions">
+   <button class="mini-btn" id="soundBtn" aria-label="الصوت">♫</button>
+   <button class="mini-btn" id="settingsBtn" aria-label="الإعدادات">⚙</button>
+  </div>
+ </div>
 </header>
+
 <main class="container">
  <div class="top">
   <h2 id="heading">المحادثات</h2>
-  <button class="lang" onclick="toggleLanguage()" id="lang">English</button>
+  <button class="lang" id="langBtn">English</button>
  </div>
 
- <input class="search" id="search" placeholder="ابحث عن محادثة...">
+ <div class="search-wrap">
+  <input class="search" id="search"
+   placeholder="ابحث عن محادثة أو خيار...">
+ </div>
 
  <div class="section" id="recent">أحدث المحادثات</div>
 
@@ -86,35 +229,188 @@ footer{text-align:center;color:#65758d;font-size:12px;padding:30px}
   <div class="time" id="now">الآن</div>
  </div>
 
- <div class="section" id="coming">مميزات التطبيق</div>
+ <div class="section" id="featuresTitle">استكشف تسواهن</div>
+
  <div class="features">
-  <div class="feature"><span>💬</span><b id="chat">محادثات فورية</b></div>
-  <div class="feature"><span>📞</span><b id="voice">مكالمات صوتية</b></div>
-  <div class="feature"><span>🎥</span><b id="video">مكالمات فيديو</b></div>
-  <div class="feature"><span>🔒</span><b id="privacy">خصوصية وأمان</b></div>
+  <button class="feature" data-action="chat">
+   <span class="icon3d">▤</span>
+   <b id="chat">المحادثات</b>
+   <small id="chatSub">رسائلك في مكان واحد</small>
+  </button>
+
+  <button class="feature" data-action="voice">
+   <span class="icon3d">◖</span>
+   <b id="voice">المكالمات الصوتية</b>
+   <small id="voiceSub">تواصل بصوت واضح</small>
+  </button>
+
+  <button class="feature" data-action="video">
+   <span class="icon3d">▣</span>
+   <b id="video">مكالمات الفيديو</b>
+   <small id="videoSub">تواصل بالصورة والصوت</small>
+  </button>
+
+  <button class="feature" data-action="privacy">
+   <span class="icon3d">◇</span>
+   <b id="privacy">الخصوصية والأمان</b>
+   <small id="privacySub">مساحتك الآمنة</small>
+  </button>
+
+  <button class="feature" data-action="profile">
+   <span class="icon3d">♙</span>
+   <b id="profile">الملف الشخصي</b>
+   <small id="profileSub">إدارة حسابك</small>
+  </button>
+
+  <button class="feature" data-action="settings">
+   <span class="icon3d">⚙</span>
+   <b id="settings">الإعدادات</b>
+   <small id="settingsSub">خصص تجربتك</small>
+  </button>
+ </div>
+
+ <div class="bottom-note" id="note">
+  تسواهن — تجربة تواصل بهوية مختلفة.
+  <br>تصميم داكن فاخر · فضي · أزرق مضيء
  </div>
 </main>
-<footer>تسواهن · TSWAHAN · Version 1.0</footer>
+
+<footer>TSWAHAN · PREMIUM EXPERIENCE · 1.1</footer>
+<div class="toast" id="toast"></div>
 
 <script>
 let english=false;
-function toggleLanguage(){
+let soundOn=true;
+let audioContext=null;
+
+const $=id=>document.getElementById(id);
+
+function audio(){
+ if(!audioContext){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return null;
+  audioContext=new AC();
+ }
+ if(audioContext.state==="suspended")audioContext.resume();
+ return audioContext;
+}
+
+function tone(freq,start,duration,volume,type){
+ const ctx=audio();
+ if(!ctx)return;
+ const osc=ctx.createOscillator();
+ const gain=ctx.createGain();
+ osc.type=type||"sine";
+ osc.frequency.setValueAtTime(freq,ctx.currentTime+start);
+ gain.gain.setValueAtTime(0.0001,ctx.currentTime+start);
+ gain.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+start+.012);
+ gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+start+duration);
+ osc.connect(gain);
+ gain.connect(ctx.destination);
+ osc.start(ctx.currentTime+start);
+ osc.stop(ctx.currentTime+start+duration+.03);
+}
+
+function playSound(kind){
+ if(!soundOn)return;
+ if(kind==="nav"){
+  tone(520,0,.12,.045,"sine");
+  tone(780,.07,.16,.035,"sine");
+ }else if(kind==="toggle"){
+  tone(620,0,.08,.035,"triangle");
+  tone(880,.05,.12,.03,"sine");
+ }else{
+  tone(720,0,.075,.025,"sine");
+ }
+}
+
+function showToast(ar,en){
+ $("toast").textContent=english?en:ar;
+ $("toast").classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200);
+}
+
+$("soundBtn").addEventListener("click",()=>{
+ soundOn=!soundOn;
+ $("soundBtn").textContent=soundOn?"♫":"♪";
+ if(soundOn)playSound("toggle");
+ showToast(soundOn?"تم تشغيل الأصوات":"تم إيقاف الأصوات",
+ soundOn?"Sounds enabled":"Sounds muted");
+});
+
+$("langBtn").addEventListener("click",()=>{
+ playSound("toggle");
  english=!english;
  document.documentElement.lang=english?"en":"ar";
  document.documentElement.dir=english?"ltr":"rtl";
- document.getElementById("heading").textContent=english?"Chats":"المحادثات";
- document.getElementById("lang").textContent=english?"العربية":"English";
- document.getElementById("search").placeholder=english?"Search conversations...":"ابحث عن محادثة...";
- document.getElementById("recent").textContent=english?"Recent conversations":"أحدث المحادثات";
- document.getElementById("welcome").textContent=english?"Welcome to Tsawahan":"مرحباً بك في تسواهن";
- document.getElementById("description").textContent=english?"Your private space to connect":"مساحتك الخاصة للتواصل";
- document.getElementById("now").textContent=english?"Now":"الآن";
- document.getElementById("coming").textContent=english?"App features":"مميزات التطبيق";
- document.getElementById("chat").textContent=english?"Instant messaging":"محادثات فورية";
- document.getElementById("voice").textContent=english?"Voice calls":"مكالمات صوتية";
- document.getElementById("video").textContent=english?"Video calls":"مكالمات فيديو";
- document.getElementById("privacy").textContent=english?"Privacy & security":"خصوصية وأمان";
-}
+
+ const words={
+  heading:["المحادثات","Chats"],
+  langBtn:["English","العربية"],
+  search:["ابحث عن محادثة أو خيار...","Search conversations or options..."],
+  recent:["أحدث المحادثات","Recent conversations"],
+  welcome:["مرحباً بك في تسواهن","Welcome to Tsawahan"],
+  description:["مساحتك الخاصة للتواصل","Your private space to connect"],
+  now:["الآن","Now"],
+  featuresTitle:["استكشف تسواهن","Explore Tsawahan"],
+  chat:["المحادثات","Messages"],
+  chatSub:["رسائلك في مكان واحد","Your messages in one place"],
+  voice:["المكالمات الصوتية","Voice calls"],
+  voiceSub:["تواصل بصوت واضح","Connect with clear audio"],
+  video:["مكالمات الفيديو","Video calls"],
+  videoSub:["تواصل بالصورة والصوت","Connect face to face"],
+  privacy:["الخصوصية والأمان","Privacy & security"],
+  privacySub:["مساحتك الآمنة","Your secure space"],
+  profile:["الملف الشخصي","Profile"],
+  profileSub:["إدارة حسابك","Manage your account"],
+  settings:["الإعدادات","Settings"],
+  settingsSub:["خصص تجربتك","Customize your experience"],
+  note:["تسواهن — تجربة تواصل بهوية مختلفة.","Tsawahan — a different communication experience."]
+ };
+
+ for(const [id,pair] of Object.entries(words)){
+  const el=$(id);
+  if(!el)continue;
+  if(id==="search")el.placeholder=pair[english?1:0];
+  else el.textContent=pair[english?1:0];
+ }
+});
+
+$("settingsBtn").addEventListener("click",()=>{
+ playSound("nav");
+ showToast("الإعدادات قيد التجهيز","Settings are coming soon");
+});
+
+document.querySelectorAll(".feature").forEach(button=>{
+ button.addEventListener("click",()=>{
+  playSound("nav");
+  const action=button.dataset.action;
+  const messages={
+   chat:["قسم المحادثات قيد التجهيز","Messaging is coming soon"],
+   voice:["قسم المكالمات الصوتية قيد التجهيز","Voice calls are coming soon"],
+   video:["قسم مكالمات الفيديو قيد التجهيز","Video calls are coming soon"],
+   privacy:["إعدادات الخصوصية قيد التجهيز","Privacy settings are coming soon"],
+   profile:["الملف الشخصي قيد التجهيز","Profile is coming soon"],
+   settings:["الإعدادات قيد التجهيز","Settings are coming soon"]
+  };
+  showToast(...messages[action]);
+ });
+});
+
+$("search").addEventListener("input",()=>{
+ const value=$("search").value.trim().toLowerCase();
+ document.querySelectorAll(".feature").forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(value)?"":"none";
+ });
+});
+
+document.addEventListener("click",event=>{
+ if(event.target.closest("button")&&!event.target.closest(".feature")&&
+ !["soundBtn","langBtn","settingsBtn"].includes(event.target.id)){
+  playSound("click");
+ }
+});
 </script>
 </body>
 </html>
