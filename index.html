@@ -108,6 +108,53 @@ button,input{font:inherit}button{color:inherit;cursor:pointer;transition:.2s}but
 .bubble{max-width:83%;padding:12px 15px;border-radius:19px;border:1px solid #ffffff17;background:linear-gradient(145deg,#26394e,#111d2a);box-shadow:6px 6px 12px #03070c,-3px -3px 8px #26394b,inset 1px 1px 1px #ffffff10;overflow-wrap:anywhere;line-height:1.7}.bubble.mine{align-self:flex-start;border-color:#369edc66;background:linear-gradient(145deg,#17649a,#10304c);box-shadow:5px 5px 12px #03070c,-2px -2px 7px #285575,0 0 14px #168ddd20,inset 1px 1px 1px #ffffff20;border-bottom-left-radius:6px}.bubble.theirs{align-self:flex-end;border-bottom-right-radius:6px}.bubble time{display:block;color:#b1c9dc;font-size:10px;margin-top:5px;text-align:left}
 .send-row{display:flex;gap:9px;padding-top:12px;border-top:1px solid var(--line)}.message-input{flex:1;min-width:0}.send-btn{width:51px;flex-shrink:0;border:1px solid #399edb;border-radius:15px;background:linear-gradient(145deg,#168edb,#07549a);box-shadow:4px 4px 9px #05080d,-2px -2px 6px #1b2938;font-size:20px}.chat-status{color:#83cfff;font-size:12px;min-height:18px;padding-top:7px}
 .overlay{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:18px;background:#02070dcc;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.overlay-card{width:min(440px,100%);max-height:85vh;overflow:auto;padding:20px;border:1px solid #ffffff22;border-radius:24px;background:linear-gradient(145deg,#1b2b3eeb,#0b1420ee);box-shadow:0 20px 55px #000b,var(--shadow)}.overlay-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.overlay-title h3{margin:0}.close-btn{border:1px solid var(--line);background:#18283a;border-radius:11px;padding:8px 12px}
+
+/* تعزيز العمق ثلاثي الأبعاد لبقية عناصر تسواهن */
+.auth-tab,.chat-header button,.close-btn,.send-btn{
+ border:1px solid rgba(190,220,245,.22);
+ background:linear-gradient(145deg,#263d55,#0c1724);
+ box-shadow:5px 5px 10px #03070c,-3px -3px 8px #263b50,inset 1px 1px 2px #ffffff20,inset -2px -2px 4px #050b12;
+ transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,filter .2s ease;
+}
+.auth-tab.active,.chat-header button:focus-visible,.close-btn:focus-visible{
+ border-color:#55bfff88;
+ box-shadow:inset 2px 2px 5px #07111c,0 0 15px #159be533;
+}
+.icon-btn,.nav-tab,.action-btn,.person-card,.chat-card,.status-ring,.add-status,.avatar,.logo,.primary,.search-box button{
+ transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,filter .2s ease;
+}
+.icon-btn:hover,.nav-tab:hover,.action-btn:hover,.person-card:hover,.chat-card:hover,.status-person:hover .status-ring,.add-status:hover{
+ filter:brightness(1.12);
+}
+.icon-btn:active,.nav-tab:active,.action-btn:active,.person-card:active,.chat-card:active,.auth-tab:active,.chat-header button:active,.close-btn:active,.send-btn:active,.primary:active{
+ transform:translateY(2px) scale(.97);
+ box-shadow:inset 3px 3px 7px #03070c,inset -1px -1px 3px #ffffff20;
+}
+.avatar,.logo{position:relative;overflow:hidden}
+.avatar:after,.logo:after{
+ content:"";
+ position:absolute;
+ inset:1px 1px auto;
+ height:42%;
+ border-radius:inherit;
+ background:linear-gradient(180deg,#ffffff20,transparent);
+ pointer-events:none;
+}
+.bubble{position:relative}
+.bubble.mine{
+ box-shadow:6px 7px 14px #03070c,-2px -2px 7px #285575,0 0 16px #168ddd25,inset 1px 1px 2px #ffffff28,inset -2px -2px 4px #071a2a;
+}
+.bubble.theirs{
+ box-shadow:6px 7px 14px #03070c,-3px -3px 8px #26394b,inset 1px 1px 2px #ffffff20,inset -2px -2px 4px #080f18;
+}
+.glass-card,.overlay-card,.chat-window{
+ border-color:rgba(190,220,245,.2);
+ box-shadow:10px 12px 24px #02060b,-4px -4px 12px #1b2b3d,inset 1px 1px 2px #ffffff18;
+}
+@media (prefers-reduced-motion: reduce){
+ *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+}
+
 @media(min-width:760px){.app{padding-top:20px}.chat-screen{padding:25px}}
 </style>
 </head>
