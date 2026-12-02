@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>تسواهن | TSWAHAN</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d18;color:#f4f6fc;
+ font-family:Arial,Tahoma,sans-serif;
+ min-height:100vh
+}
+header{
+ padding:25px 20px;
+ background:linear-gradient(135deg,#121d32,#101426);
+ border-bottom:1px solid #26334b
+}
+.logo{font-size:30px;font-weight:bold;color:#75d9ff}
+.subtitle{color:#9baac1;font-size:13px;margin-top:8px}
+.container{padding:22px;max-width:650px;margin:auto}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:22px
+}
+h2{font-size:20px;margin:0}
+.lang{
+ background:#1a2940;color:#8edcff;
+ border:1px solid #304663;border-radius:10px;
+ padding:9px 13px
+}
+.search{
+ width:100%;padding:15px;border-radius:14px;
+ border:1px solid #26334b;background:#111a2b;
+ color:white;font-size:15px;outline:none
+}
+.section{margin:28px 0 13px;color:#83c8ed;font-size:14px}
+.contact{
+ display:flex;align-items:center;gap:13px;
+ padding:16px 10px;border-bottom:1px solid #1c2940
+}
+.avatar{
+ width:49px;height:49px;border-radius:16px;
+ background:linear-gradient(135deg,#176b91,#673ab7);
+ display:grid;place-items:center;font-size:21px
+}
+.info{flex:1}
+.name{font-weight:bold}
+.status{font-size:12px;color:#8c9bb0;margin-top:7px}
+.time{font-size:11px;color:#71839e}
+.features{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px
+}
+.feature{
+ background:#111a2b;border:1px solid #26334b;
+ border-radius:16px;padding:18px 12px;
+ color:#c7d6e9;font-size:14px
+}
+.feature span{display:block;font-size:25px;margin-bottom:10px}
+footer{text-align:center;color:#65758d;font-size:12px;padding:30px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">تسواهن</div>
+ <div class="subtitle">تواصل بلا حدود | Connect without limits</div>
+</header>
+<main class="container">
+ <div class="top">
+  <h2 id="heading">المحادثات</h2>
+  <button class="lang" onclick="toggleLanguage()" id="lang">English</button>
+ </div>
+
+ <input class="search" id="search" placeholder="ابحث عن محادثة...">
+
+ <div class="section" id="recent">أحدث المحادثات</div>
+
+ <div class="contact">
+  <div class="avatar">ت</div>
+  <div class="info">
+   <div class="name" id="welcome">مرحباً بك في تسواهن</div>
+   <div class="status" id="description">مساحتك الخاصة للتواصل</div>
+  </div>
+  <div class="time" id="now">الآن</div>
+ </div>
+
+ <div class="section" id="coming">مميزات التطبيق</div>
+ <div class="features">
+  <div class="feature"><span>💬</span><b id="chat">محادثات فورية</b></div>
+  <div class="feature"><span>📞</span><b id="voice">مكالمات صوتية</b></div>
+  <div class="feature"><span>🎥</span><b id="video">مكالمات فيديو</b></div>
+  <div class="feature"><span>🔒</span><b id="privacy">خصوصية وأمان</b></div>
+ </div>
+</main>
+<footer>تسواهن · TSWAHAN · Version 1.0</footer>
+
+<script>
+let english=false;
+function toggleLanguage(){
+ english=!english;
+ document.documentElement.lang=english?"en":"ar";
+ document.documentElement.dir=english?"ltr":"rtl";
+ document.getElementById("heading").textContent=english?"Chats":"المحادثات";
+ document.getElementById("lang").textContent=english?"العربية":"English";
+ document.getElementById("search").placeholder=english?"Search conversations...":"ابحث عن محادثة...";
+ document.getElementById("recent").textContent=english?"Recent conversations":"أحدث المحادثات";
+ document.getElementById("welcome").textContent=english?"Welcome to Tsawahan":"مرحباً بك في تسواهن";
+ document.getElementById("description").textContent=english?"Your private space to connect":"مساحتك الخاصة للتواصل";
+ document.getElementById("now").textContent=english?"Now":"الآن";
+ document.getElementById("coming").textContent=english?"App features":"مميزات التطبيق";
+ document.getElementById("chat").textContent=english?"Instant messaging":"محادثات فورية";
+ document.getElementById("voice").textContent=english?"Voice calls":"مكالمات صوتية";
+ document.getElementById("video").textContent=english?"Video calls":"مكالمات فيديو";
+ document.getElementById("privacy").textContent=english?"Privacy & security":"خصوصية وأمان";
+}
+</script>
+</body>
+</html>
